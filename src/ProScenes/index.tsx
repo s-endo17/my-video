@@ -249,6 +249,10 @@ import {
   Roller_VerticalList,
   Roller_Drum,
   Roller_MaskSlide,
+  Roller_SlotReveal,
+  Roller_DramaticStop,
+  Roller_MultiSlot,
+  Roller_Countdown,
 } from "./textRollerAnimations";
 
 // ===================
@@ -482,6 +486,10 @@ const rollerScenes = [
   { id: "roller-verticallist", Component: Roller_VerticalList },
   { id: "roller-drum", Component: Roller_Drum },
   { id: "roller-maskslide", Component: Roller_MaskSlide },
+  { id: "roller-slotreveal", Component: Roller_SlotReveal },
+  { id: "roller-dramaticstop", Component: Roller_DramaticStop },
+  { id: "roller-multislot", Component: Roller_MultiSlot },
+  { id: "roller-countdown", Component: Roller_Countdown },
 ];
 
 // 全シーン
@@ -766,4 +774,8 @@ export {
   Roller_VerticalList,
   Roller_Drum,
   Roller_MaskSlide,
+  Roller_SlotReveal,
+  Roller_DramaticStop,
+  Roller_MultiSlot,
+  Roller_Countdown,
 };

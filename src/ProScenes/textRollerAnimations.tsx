@@ -1195,3 +1195,615 @@ export const Roller_MaskSlide: React.FC<{
     </AbsoluteFill>
   );
 };
+
+// ===================
+// 13. スロットリビール - ゆっくり→高速→減速→キャッチコピー
+// ===================
+export const Roller_SlotReveal: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+
+  // ワードリスト（最後がキャッチコピー）
+  const words = [
+    "Innovation",
+    "Technology",
+    "Solutions",
+    "Excellence",
+    "Performance",
+    "Quality",
+    "Future",
+    "Transform",
+    "Elevate",
+    "Your Business", // 最終キャッチコピー
+  ];
+
+  const wordHeight = 90;
+  // totalDuration = 90 (3秒)
+
+  // フェーズ分け
+  // Phase 1: ゆっくりスタート (0-20f)
+  // Phase 2: 加速 (20-40f)
+  // Phase 3: 高速回転 (40-60f)
+  // Phase 4: 減速 (60-80f)
+  // Phase 5: 停止・強調 (80-90f)
+
+  const t = frame - startDelay;
+
+  let scrollSpeed = 0;
+  let currentScroll = 0;
+
+  if (t < 0) {
+    currentScroll = 0;
+  } else if (t < 20) {
+    // Phase 1: ゆっくり (0.5 word/sec)
+    scrollSpeed = 0.3;
+    currentScroll = t * scrollSpeed;
+  } else if (t < 40) {
+    // Phase 2: 加速
+    const phase1End = 20 * 0.3;
+    const accelT = t - 20;
+    scrollSpeed = 0.3 + accelT * 0.1; // 加速
+    currentScroll = phase1End + (0.3 * accelT + 0.05 * accelT * accelT);
+  } else if (t < 60) {
+    // Phase 3: 高速回転
+    const phase1End = 20 * 0.3;
+    const phase2End = phase1End + (0.3 * 20 + 0.05 * 20 * 20);
+    const fastT = t - 40;
+    scrollSpeed = 2.5;
+    currentScroll = phase2End + fastT * scrollSpeed;
+  } else if (t < 80) {
+    // Phase 4: 減速
+    const phase1End = 20 * 0.3;
+    const phase2End = phase1End + (0.3 * 20 + 0.05 * 20 * 20);
+    const phase3End = phase2End + 20 * 2.5;
+    const slowT = t - 60;
+    // イージングで減速
+    const decel = Easing.out(Easing.cubic)(slowT / 20);
+    // 最終位置に向かって減速
+    const targetScroll = (words.length - 1) * wordHeight;
+    currentScroll = phase3End + (targetScroll - phase3End) * decel;
+  } else {
+    // Phase 5: 停止
+    currentScroll = (words.length - 1) * wordHeight;
+  }
+
+  // バウンス効果（停止時）
+  const bounceProgress =
+    t >= 80
+      ? spring({
+          frame: t - 80,
+          fps: 30,
+          config: { damping: 8, stiffness: 200 },
+        })
+      : 1;
+
+  const finalScale = t >= 80 ? 1 + (1 - bounceProgress) * 0.1 : 1;
+
+  // 現在表示中のワードインデックス
+  const displayIndex = Math.min(
+    Math.floor(currentScroll / wordHeight),
+    words.length - 1
+  );
+  const offset = currentScroll % wordHeight;
+
+  // 停止後のグロー効果
+  const glowIntensity = t >= 85 ? lerp(t, [85, 90], [0, 1], EASE.out) : 0;
+
+  return (
+    <AbsoluteFill style={{ background: "#0a0a0a" }}>
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          textAlign: "center",
+        }}
+      >
+        {/* 固定テキスト */}
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 24,
+            fontWeight: 300,
+            color: "#666666",
+            marginBottom: 20,
+            opacity: lerp(t, [0, 20], [0, 1]),
+          }}
+        >
+          We
+        </div>
+
+        {/* ローラー部分 */}
+        <div
+          style={{
+            height: wordHeight,
+            overflow: "hidden",
+            position: "relative",
+          }}
+        >
+          {/* 上部グラデーション */}
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 20,
+              background: "linear-gradient(#0a0a0a, transparent)",
+              zIndex: 1,
+            }}
+          />
+          {/* 下部グラデーション */}
+          <div
+            style={{
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              height: 20,
+              background: "linear-gradient(transparent, #0a0a0a)",
+              zIndex: 1,
+            }}
+          />
+
+          {/* 現在のワード */}
+          <div
+            style={{
+              fontFamily: font,
+              fontSize: 64,
+              fontWeight: 700,
+              color: displayIndex === words.length - 1 ? "#6366f1" : "#ffffff",
+              height: wordHeight,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              transform: `translateY(${offset}px) scale(${finalScale})`,
+              textShadow:
+                glowIntensity > 0
+                  ? `0 0 ${20 * glowIntensity}px rgba(99, 102, 241, ${glowIntensity})`
+                  : "none",
+            }}
+          >
+            {words[displayIndex]}
+          </div>
+
+          {/* 次のワード（上から見える） */}
+          {displayIndex < words.length - 1 && (
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                fontFamily: font,
+                fontSize: 64,
+                fontWeight: 700,
+                color: "#ffffff",
+                height: wordHeight,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                transform: `translateY(${offset - wordHeight}px)`,
+              }}
+            >
+              {words[displayIndex + 1]}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* ラベル */}
+      <div
+        style={{
+          position: "absolute",
+          left: 60,
+          bottom: 60,
+          fontFamily: font,
+          fontSize: 12,
+          color: "#444444",
+          letterSpacing: 2,
+        }}
+      >
+        SLOT REVEAL
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 14. ドラマチックストップ - 一度止まりそうになってまた回る
+// ===================
+export const Roller_DramaticStop: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const words = [
+    "Good",
+    "Better",
+    "Great",
+    "Amazing",
+    "LEGENDARY", // 最終
+  ];
+
+  const wordHeight = 100;
+  const t = frame - startDelay;
+
+  // フェーズ
+  // 0-15: ゆっくり回転
+  // 15-25: 一度止まりそうに（fake stop）
+  // 25-30: 少し戻る
+  // 30-50: 高速回転
+  // 50-70: 減速
+  // 70+: 最終停止
+
+  let targetIndex = 0;
+
+  if (t < 15) {
+    targetIndex = t * 0.1; // ゆっくり
+  } else if (t < 25) {
+    // 一度止まりそう（インデックス2付近で躊躇）
+    targetIndex = 1.5 + (t - 15) * 0.05;
+  } else if (t < 30) {
+    // 少し戻る！（fake out）
+    targetIndex = 2 - (t - 25) * 0.2;
+  } else if (t < 50) {
+    // 高速回転
+    targetIndex = 1 + (t - 30) * 0.15;
+  } else if (t < 70) {
+    // 減速して最終位置へ
+    const progress = Easing.out(Easing.cubic)((t - 50) / 20);
+    targetIndex = 4 * progress + (1 + 20 * 0.15) * (1 - progress);
+  } else {
+    targetIndex = 4;
+  }
+
+  // スプリングで滑らかに
+  const smoothIndex = spring({
+    frame: Math.floor(targetIndex * 10),
+    fps,
+    config: { damping: 20, stiffness: 300 },
+  }) * targetIndex;
+
+  // 最終停止時の強調
+  const isFinal = t >= 70;
+  const finalProgress = isFinal
+    ? spring({
+        frame: t - 70,
+        fps,
+        config: { damping: 8, stiffness: 150 },
+      })
+    : 0;
+
+  return (
+    <AbsoluteFill style={{ background: "#1a1a2e" }}>
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          textAlign: "center",
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 20,
+            color: "#888888",
+            marginBottom: 15,
+            opacity: lerp(t, [0, 15], [0, 1]),
+          }}
+        >
+          Not just good, but...
+        </div>
+
+        {/* ローラー */}
+        <div
+          style={{
+            height: wordHeight,
+            overflow: "hidden",
+            position: "relative",
+          }}
+        >
+          {words.map((word, i) => {
+            const y = (i - smoothIndex) * wordHeight;
+            if (Math.abs(y) > wordHeight * 2) return null;
+
+            const isFinalWord = i === words.length - 1 && isFinal;
+
+            return (
+              <div
+                key={`dramatic-${word}`}
+                style={{
+                  position: i === 0 ? "relative" : "absolute",
+                  top: i === 0 ? 0 : 0,
+                  left: 0,
+                  right: 0,
+                  fontFamily: font,
+                  fontSize: isFinalWord ? 72 : 64,
+                  fontWeight: isFinalWord ? 900 : 600,
+                  color: isFinalWord ? "#ffd700" : "#ffffff",
+                  height: wordHeight,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  transform: `translateY(${y}px) scale(${isFinalWord ? 1 + finalProgress * 0.1 : 1})`,
+                  textShadow: isFinalWord
+                    ? `0 0 ${30 * finalProgress}px rgba(255, 215, 0, 0.8)`
+                    : "none",
+                }}
+              >
+                {word}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* サイドライン装飾 */}
+        {isFinal && (
+          <>
+            <div
+              style={{
+                position: "absolute",
+                left: -100,
+                top: "50%",
+                width: 60 * finalProgress,
+                height: 3,
+                background: "#ffd700",
+                transform: "translateY(-50%)",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                right: -100,
+                top: "50%",
+                width: 60 * finalProgress,
+                height: 3,
+                background: "#ffd700",
+                transform: "translateY(-50%)",
+              }}
+            />
+          </>
+        )}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 15. マルチスロット - 複数列が順番に止まる
+// ===================
+export const Roller_MultiSlot: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  // 3列のスロット
+  const slots = [
+    { words: ["Make", "Build", "Create", "Design", "CREATE"], stopFrame: 50 },
+    { words: ["the", "a", "your", "THE"], stopFrame: 65 },
+    { words: ["magic", "future", "dream", "FUTURE"], stopFrame: 80 },
+  ];
+
+  const t = frame - startDelay;
+
+  return (
+    <AbsoluteFill style={{ background: "#0a0a0a" }}>
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          display: "flex",
+          gap: 30,
+          alignItems: "center",
+        }}
+      >
+        {slots.map((slot, slotIndex) => {
+          const isSpinning = t < slot.stopFrame;
+          const stopProgress = !isSpinning
+            ? spring({
+                frame: t - slot.stopFrame,
+                fps,
+                config: { damping: 12, stiffness: 200 },
+              })
+            : 0;
+
+          // スピン中の位置計算
+          let displayIndex = 0;
+          if (isSpinning) {
+            // 加速→高速
+            const speed = Math.min(t * 0.1, 3);
+            displayIndex = (t * speed * 0.5) % slot.words.length;
+          } else {
+            // 最後のワードで停止
+            displayIndex = slot.words.length - 1;
+          }
+
+          const currentWord = slot.words[Math.floor(displayIndex)];
+          const isFinal = !isSpinning && displayIndex === slot.words.length - 1;
+
+          return (
+            <div
+              key={`slot-col-${slot.stopFrame}`}
+              style={{
+                height: 80,
+                minWidth: 150,
+                overflow: "hidden",
+                background: "#1a1a1a",
+                borderRadius: 8,
+                border: isFinal ? "2px solid #6366f1" : "2px solid #333333",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                transition: "border-color 0.3s",
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: font,
+                  fontSize: isFinal ? 36 : 32,
+                  fontWeight: isFinal ? 700 : 500,
+                  color: isFinal ? "#6366f1" : "#ffffff",
+                  transform: isSpinning
+                    ? `translateY(${Math.sin(t * 0.5 + slotIndex) * 5}px)`
+                    : `scale(${1 + stopProgress * 0.05})`,
+                  filter: isSpinning ? "blur(2px)" : "none",
+                }}
+              >
+                {currentWord}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* 完成時のフラッシュ */}
+      {t >= 85 && (
+        <AbsoluteFill
+          style={{
+            background: "#ffffff",
+            opacity: lerp(t, [85, 90], [0.3, 0], EASE.out),
+          }}
+        />
+      )}
+
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          bottom: 100,
+          transform: "translateX(-50%)",
+          fontFamily: font,
+          fontSize: 14,
+          color: "#666666",
+          letterSpacing: 3,
+          opacity: t >= 85 ? lerp(t, [85, 90], [0, 1]) : 0,
+        }}
+      >
+        MULTI-SLOT REVEAL
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 16. カウントダウンリビール
+// ===================
+export const Roller_Countdown: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const words = ["5", "4", "3", "2", "1", "LAUNCH"];
+  const t = frame - startDelay;
+
+  // 各数字15フレーム、最後のLAUNCHは長め
+  const framePerWord = 15;
+  const rawIndex = Math.floor(t / framePerWord);
+  const currentIndex = Math.min(rawIndex, words.length - 1);
+  const isLaunch = currentIndex === words.length - 1;
+
+  const wordProgress = spring({
+    frame: t % framePerWord,
+    fps,
+    config: { damping: 12, stiffness: 300 },
+  });
+
+  const launchProgress = isLaunch
+    ? spring({
+        frame: t - (words.length - 1) * framePerWord,
+        fps,
+        config: { damping: 8, stiffness: 150 },
+      })
+    : 0;
+
+  return (
+    <AbsoluteFill
+      style={{
+        background: isLaunch
+          ? `radial-gradient(circle, #1a1a2e 0%, #0a0a0a 100%)`
+          : "#0a0a0a",
+      }}
+    >
+      {/* カウントダウン数字 */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          textAlign: "center",
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: isLaunch ? 100 : 200,
+            fontWeight: 900,
+            color: isLaunch ? "#ff6b6b" : "#ffffff",
+            transform: isLaunch
+              ? `scale(${1 + launchProgress * 0.2})`
+              : `scale(${wordProgress})`,
+            opacity: isLaunch ? 1 : wordProgress,
+            textShadow: isLaunch
+              ? `0 0 ${50 * launchProgress}px rgba(255, 107, 107, 0.8)`
+              : "none",
+          }}
+        >
+          {words[currentIndex]}
+        </div>
+
+        {/* サブテキスト */}
+        {isLaunch && (
+          <div
+            style={{
+              fontFamily: font,
+              fontSize: 20,
+              color: "#888888",
+              marginTop: 20,
+              opacity: launchProgress,
+              letterSpacing: 5,
+            }}
+          >
+            YOUR JOURNEY BEGINS
+          </div>
+        )}
+      </div>
+
+      {/* パーティクル（LAUNCH時） */}
+      {isLaunch &&
+        Array.from({ length: 20 }).map((_, i) => {
+          const angle = (i / 20) * Math.PI * 2;
+          const distance = 100 + launchProgress * 200;
+          const x = Math.cos(angle) * distance;
+          const y = Math.sin(angle) * distance;
+
+          return (
+            <div
+              key={`countdown-particle-${Math.cos(angle).toFixed(2)}-${Math.sin(angle).toFixed(2)}`}
+              style={{
+                position: "absolute",
+                left: "50%",
+                top: "50%",
+                width: 8,
+                height: 8,
+                borderRadius: "50%",
+                background: "#ff6b6b",
+                transform: `translate(${x}px, ${y}px)`,
+                opacity: 1 - launchProgress,
+              }}
+            />
+          );
+        })}
+    </AbsoluteFill>
+  );
+};
