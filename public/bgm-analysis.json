@@ -1,0 +1,61 @@
+{
+  "bpm": 172.265625,
+  "recommendedEnding": {
+    "time": 25.959909297052153,
+    "frame": 778,
+    "beat": 72,
+    "priority": 1,
+    "marker": "\u2605\u2605 8\u30d3\u30fc\u30c8\u533a\u5207\u308a\uff08\u6700\u9069\uff09"
+  },
+  "goodEndings": [
+    {
+      "time": 20.340680272108845,
+      "frame": 610,
+      "beat": 56,
+      "priority": 1,
+      "marker": "\u2605\u2605 8\u30d3\u30fc\u30c8\u533a\u5207\u308a\uff08\u6700\u9069\uff09"
+    },
+    {
+      "time": 21.73387755102041,
+      "frame": 652,
+      "beat": 60,
+      "priority": 2,
+      "marker": "\u2605 4\u30d3\u30fc\u30c8\u533a\u5207\u308a"
+    },
+    {
+      "time": 23.1502947845805,
+      "frame": 694,
+      "beat": 64,
+      "priority": 1,
+      "marker": "\u2605\u2605 8\u30d3\u30fc\u30c8\u533a\u5207\u308a\uff08\u6700\u9069\uff09"
+    },
+    {
+      "time": 24.56671201814059,
+      "frame": 737,
+      "beat": 68,
+      "priority": 2,
+      "marker": "\u2605 4\u30d3\u30fc\u30c8\u533a\u5207\u308a"
+    },
+    {
+      "time": 25.959909297052153,
+      "frame": 778,
+      "beat": 72,
+      "priority": 1,
+      "marker": "\u2605\u2605 8\u30d3\u30fc\u30c8\u533a\u5207\u308a\uff08\u6700\u9069\uff09"
+    },
+    {
+      "time": 27.376326530612246,
+      "frame": 821,
+      "beat": 76,
+      "priority": 2,
+      "marker": "\u2605 4\u30d3\u30fc\u30c8\u533a\u5207\u308a"
+    },
+    {
+      "time": 28.76952380952381,
+      "frame": 863,
+      "beat": 80,
+      "priority": 1,
+      "marker": "\u2605\u2605 8\u30d3\u30fc\u30c8\u533a\u5207\u308a\uff08\u6700\u9069\uff09"
+    }
+  ]
+}

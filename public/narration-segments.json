@@ -1,0 +1,47 @@
+{
+  "fps": 30,
+  "endFrame": 778,
+  "endTimeSeconds": 25.933333333333334,
+  "segments": [
+    {
+      "id": "intro",
+      "text": "Remotion。Reactで動画を作る、新しい方法。",
+      "audioFile": "narration-intro.mp3",
+      "durationSeconds": 4.519184,
+      "durationFrames": 136,
+      "startFrame": 0
+    },
+    {
+      "id": "features",
+      "text": "Three.jsで3Dグラフィックス。Lottieでプロ品質のアニメーション。",
+      "audioFile": "narration-features.mp3",
+      "durationSeconds": 5.32898,
+      "durationFrames": 160,
+      "startFrame": 145
+    },
+    {
+      "id": "dataviz",
+      "text": "データビジュアライゼーションも、コードで完全制御。",
+      "audioFile": "narration-dataviz.mp3",
+      "durationSeconds": 3.239184,
+      "durationFrames": 98,
+      "startFrame": 314
+    },
+    {
+      "id": "parallax",
+      "text": "パララックス効果で、奥行きのある映像表現。",
+      "audioFile": "narration-parallax.mp3",
+      "durationSeconds": 3.317551,
+      "durationFrames": 100,
+      "startFrame": 427
+    },
+    {
+      "id": "finale",
+      "text": "すべてがプログラマブル。Remotion。",
+      "audioFile": "narration-finale.mp3",
+      "durationSeconds": 2.847347,
+      "durationFrames": 86,
+      "startFrame": 536
+    }
+  ]
+}
