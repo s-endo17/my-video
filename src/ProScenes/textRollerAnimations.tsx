@@ -47,20 +47,25 @@ export const Roller_SlotMachine: React.FC<{
 
   const words = ["Feature", "Product", "Design", "Future"];
   const wordHeight = 80;
-  const cycleDuration = 25; // 各単語の表示時間
+  const cycleDuration = 25;
+  const finalIndex = words.length - 1;
 
-  // 現在の単語インデックス
-  const rawIndex = (frame - startDelay) / cycleDuration;
-  const currentIndex = Math.floor(rawIndex) % words.length;
+  const t = frame - startDelay;
+  const rawIndex = t / cycleDuration;
+  // 最後で止める
+  const currentIndex = Math.min(Math.floor(rawIndex), finalIndex);
+  const nextIndex = Math.min(currentIndex + 1, finalIndex);
 
-  // スロット回転アニメーション
+  // 最後のワードに完全に到達したらアニメーション停止
+  const cycleT = currentIndex >= finalIndex ? cycleDuration : t % cycleDuration;
+
   const spinProgress = spring({
-    frame: (frame - startDelay) % cycleDuration,
+    frame: cycleT,
     fps,
     config: { damping: 15, stiffness: 300 },
   });
 
-  const offsetY = (1 - spinProgress) * wordHeight;
+  const offsetY = currentIndex >= finalIndex ? 0 : (1 - spinProgress) * wordHeight;
 
   return (
     <AbsoluteFill style={{ background: "#0a0a0a" }}>
@@ -75,7 +80,6 @@ export const Roller_SlotMachine: React.FC<{
           gap: 20,
         }}
       >
-        {/* 固定テキスト */}
         <div
           style={{
             fontFamily: font,
@@ -87,7 +91,6 @@ export const Roller_SlotMachine: React.FC<{
           New
         </div>
 
-        {/* ローラー部分 */}
         <div
           style={{
             height: wordHeight,
@@ -95,7 +98,6 @@ export const Roller_SlotMachine: React.FC<{
             position: "relative",
           }}
         >
-          {/* 現在の単語 */}
           <div
             style={{
               fontFamily: font,
@@ -111,28 +113,28 @@ export const Roller_SlotMachine: React.FC<{
             {words[currentIndex]}
           </div>
 
-          {/* 次の単語（上から来る） */}
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              fontFamily: font,
-              fontSize: 64,
-              fontWeight: 700,
-              color: "#6366f1",
-              height: wordHeight,
-              display: "flex",
-              alignItems: "center",
-              transform: `translateY(${offsetY - wordHeight}px)`,
-            }}
-          >
-            {words[(currentIndex + 1) % words.length]}
-          </div>
+          {currentIndex < finalIndex && (
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                fontFamily: font,
+                fontSize: 64,
+                fontWeight: 700,
+                color: "#6366f1",
+                height: wordHeight,
+                display: "flex",
+                alignItems: "center",
+                transform: `translateY(${offsetY - wordHeight}px)`,
+              }}
+            >
+              {words[nextIndex]}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* ラベル */}
       <div
         style={{
           position: "absolute",
@@ -161,20 +163,24 @@ export const Roller_Flip: React.FC<{
 
   const words = ["Ideas", "Dreams", "Goals", "Reality"];
   const cycleDuration = 30;
+  const finalIndex = words.length - 1;
 
-  const rawIndex = (frame - startDelay) / cycleDuration;
-  const currentIndex = Math.floor(rawIndex) % words.length;
-  const nextIndex = (currentIndex + 1) % words.length;
+  const t = frame - startDelay;
+  const currentIndex = Math.min(Math.floor(t / cycleDuration), finalIndex);
+  const nextIndex = Math.min(currentIndex + 1, finalIndex);
+  const cycleT = currentIndex >= finalIndex ? cycleDuration : t % cycleDuration;
 
   const flipProgress = spring({
-    frame: (frame - startDelay) % cycleDuration,
+    frame: cycleT,
     fps,
     config: { damping: 20, stiffness: 200 },
   });
 
-  // 90度を境に表示を切り替え
-  const rotation = flipProgress * 180;
+  const rotation = currentIndex >= finalIndex ? 0 : flipProgress * 180;
   const showNext = rotation > 90;
+  const displayWord = currentIndex >= finalIndex
+    ? words[finalIndex]
+    : showNext ? words[nextIndex] : words[currentIndex];
 
   return (
     <AbsoluteFill style={{ background: "#fafafa" }}>
@@ -187,26 +193,11 @@ export const Roller_Flip: React.FC<{
           textAlign: "center",
         }}
       >
-        {/* 固定テキスト */}
-        <div
-          style={{
-            fontFamily: font,
-            fontSize: 24,
-            fontWeight: 400,
-            color: "#666666",
-            marginBottom: 10,
-          }}
-        >
+        <div style={{ fontFamily: font, fontSize: 24, fontWeight: 400, color: "#666666", marginBottom: 10 }}>
           Turn your
         </div>
 
-        {/* フリップ部分 */}
-        <div
-          style={{
-            perspective: "1000px",
-            height: 80,
-          }}
-        >
+        <div style={{ perspective: "1000px", height: 80 }}>
           <div
             style={{
               fontFamily: font,
@@ -218,36 +209,16 @@ export const Roller_Flip: React.FC<{
               backfaceVisibility: "hidden",
             }}
           >
-            {showNext ? words[nextIndex] : words[currentIndex]}
+            {displayWord}
           </div>
         </div>
 
-        {/* 固定テキスト */}
-        <div
-          style={{
-            fontFamily: font,
-            fontSize: 24,
-            fontWeight: 400,
-            color: "#666666",
-            marginTop: 10,
-          }}
-        >
+        <div style={{ fontFamily: font, fontSize: 24, fontWeight: 400, color: "#666666", marginTop: 10 }}>
           into success
         </div>
       </div>
 
-      {/* ラベル */}
-      <div
-        style={{
-          position: "absolute",
-          right: 60,
-          bottom: 60,
-          fontFamily: font,
-          fontSize: 12,
-          color: "#999999",
-          letterSpacing: 2,
-        }}
-      >
+      <div style={{ position: "absolute", right: 60, bottom: 60, fontFamily: font, fontSize: 12, color: "#999999", letterSpacing: 2 }}>
         FLIP TRANSITION
       </div>
     </AbsoluteFill>
@@ -265,23 +236,22 @@ export const Roller_FadeSlide: React.FC<{
 
   const words = ["Faster", "Smarter", "Better", "Stronger"];
   const cycleDuration = 28;
+  const finalIndex = words.length - 1;
 
-  const rawIndex = (frame - startDelay) / cycleDuration;
-  const currentIndex = Math.floor(rawIndex) % words.length;
+  const t = frame - startDelay;
+  const currentIndex = Math.min(Math.floor(t / cycleDuration), finalIndex);
+  const cycleT = currentIndex >= finalIndex ? cycleDuration : t % cycleDuration;
 
   const progress = spring({
-    frame: (frame - startDelay) % cycleDuration,
+    frame: cycleT,
     fps,
     config: { damping: 18, stiffness: 150 },
   });
 
-  // Exit animation
-  const exitProgress = lerp(
-    (frame - startDelay) % cycleDuration,
-    [cycleDuration - 8, cycleDuration],
-    [0, 1],
-    EASE.smooth
-  );
+  // 最後は退場しない
+  const exitProgress = currentIndex >= finalIndex
+    ? 0
+    : lerp(cycleT, [cycleDuration - 8, cycleDuration], [0, 1], EASE.smooth);
 
   return (
     <AbsoluteFill style={{ background: "#0a0a0a" }}>
@@ -369,19 +339,18 @@ export const Roller_Blur: React.FC<{
 
   const words = ["Creative", "Innovative", "Powerful", "Elegant"];
   const cycleDuration = 30;
+  const finalIndex = words.length - 1;
 
-  const rawIndex = (frame - startDelay) / cycleDuration;
-  const currentIndex = Math.floor(rawIndex) % words.length;
+  const t = frame - startDelay;
+  const currentIndex = Math.min(Math.floor(t / cycleDuration), finalIndex);
+  const cycleT = currentIndex >= finalIndex ? cycleDuration : t % cycleDuration;
 
-  const cycleFrame = (frame - startDelay) % cycleDuration;
-
-  // ブラーと不透明度の計算
-  const enterBlur = lerp(cycleFrame, [0, 10], [20, 0], EASE.out);
-  const exitBlur = lerp(cycleFrame, [cycleDuration - 10, cycleDuration], [0, 20], EASE.smooth);
+  const enterBlur = lerp(cycleT, [0, 10], [20, 0], EASE.out);
+  const exitBlur = currentIndex >= finalIndex ? 0 : lerp(cycleT, [cycleDuration - 10, cycleDuration], [0, 20], EASE.smooth);
   const blur = Math.max(enterBlur, exitBlur);
 
-  const enterOpacity = lerp(cycleFrame, [0, 10], [0, 1], EASE.out);
-  const exitOpacity = lerp(cycleFrame, [cycleDuration - 10, cycleDuration], [1, 0], EASE.smooth);
+  const enterOpacity = lerp(cycleT, [0, 10], [0, 1], EASE.out);
+  const exitOpacity = currentIndex >= finalIndex ? 1 : lerp(cycleT, [cycleDuration - 10, cycleDuration], [1, 0], EASE.smooth);
   const opacity = Math.min(enterOpacity, exitOpacity);
 
   return (
@@ -437,22 +406,21 @@ export const Roller_ScaleBounce: React.FC<{
 
   const words = ["Build", "Ship", "Scale", "Grow"];
   const cycleDuration = 25;
+  const finalIndex = words.length - 1;
 
-  const rawIndex = (frame - startDelay) / cycleDuration;
-  const currentIndex = Math.floor(rawIndex) % words.length;
+  const t = frame - startDelay;
+  const currentIndex = Math.min(Math.floor(t / cycleDuration), finalIndex);
+  const cycleT = currentIndex >= finalIndex ? cycleDuration : t % cycleDuration;
 
   const enterProgress = spring({
-    frame: (frame - startDelay) % cycleDuration,
+    frame: cycleT,
     fps,
     config: { damping: 10, stiffness: 200 },
   });
 
-  const exitProgress = lerp(
-    (frame - startDelay) % cycleDuration,
-    [cycleDuration - 6, cycleDuration],
-    [1, 0],
-    EASE.smooth
-  );
+  const exitProgress = currentIndex >= finalIndex
+    ? 1
+    : lerp(cycleT, [cycleDuration - 6, cycleDuration], [1, 0], EASE.smooth);
 
   const scale = enterProgress * exitProgress;
 
@@ -508,15 +476,15 @@ export const Roller_Glitch: React.FC<{
 
   const words = ["HACK", "CODE", "SHIP", "WIN"];
   const cycleDuration = 30;
+  const finalIndex = words.length - 1;
 
-  const rawIndex = (frame - startDelay) / cycleDuration;
-  const currentIndex = Math.floor(rawIndex) % words.length;
+  const t = frame - startDelay;
+  const currentIndex = Math.min(Math.floor(t / cycleDuration), finalIndex);
+  const cycleT = currentIndex >= finalIndex ? cycleDuration : t % cycleDuration;
 
-  const cycleFrame = (frame - startDelay) % cycleDuration;
-
-  // グリッチ効果（切り替え時のみ）
-  const isGlitching = cycleFrame < 8;
-  const glitchIntensity = isGlitching ? Math.sin(cycleFrame * 2) * 5 : 0;
+  // グリッチ効果（切り替え時のみ、最終状態では無効）
+  const isGlitching = currentIndex < finalIndex && cycleT < 8;
+  const glitchIntensity = isGlitching ? Math.sin(cycleT * 2) * 5 : 0;
 
   return (
     <AbsoluteFill style={{ background: "#0a0a0a" }}>
@@ -619,12 +587,12 @@ export const Roller_Wave: React.FC<{
 
   const words = ["Design", "Develop", "Deploy", "Delight"];
   const cycleDuration = 28;
+  const finalIndex = words.length - 1;
 
-  const rawIndex = (frame - startDelay) / cycleDuration;
-  const currentIndex = Math.floor(rawIndex) % words.length;
+  const t = frame - startDelay;
+  const currentIndex = Math.min(Math.floor(t / cycleDuration), finalIndex);
   const currentWord = words[currentIndex];
-
-  const cycleFrame = (frame - startDelay) % cycleDuration;
+  const cycleT = currentIndex >= finalIndex ? cycleDuration : t % cycleDuration;
 
   return (
     <AbsoluteFill style={{ background: "#1a1a2e" }}>
@@ -639,31 +607,22 @@ export const Roller_Wave: React.FC<{
           gap: 15,
         }}
       >
-        <div
-          style={{
-            fontFamily: font,
-            fontSize: 56,
-            fontWeight: 300,
-            color: "#666666",
-          }}
-        >
+        <div style={{ fontFamily: font, fontSize: 56, fontWeight: 300, color: "#666666" }}>
           We
         </div>
 
-        {/* 波形ローラー */}
         <div style={{ display: "flex" }}>
           {currentWord.split("").map((char, i) => {
-            // 各文字に波のような遅延
             const charDelay = i * 2;
-            const enterY = lerp(cycleFrame - charDelay, [0, 10], [30, 0], EASE.out);
-            const enterOpacity = lerp(cycleFrame - charDelay, [0, 10], [0, 1], EASE.out);
+            const enterY = lerp(cycleT - charDelay, [0, 10], [30, 0], EASE.out);
+            const enterOpacity = lerp(cycleT - charDelay, [0, 10], [0, 1], EASE.out);
 
             const exitStart = cycleDuration - 10 + i * 1;
-            const exitY = lerp(cycleFrame, [exitStart, cycleDuration], [0, -30], EASE.smooth);
-            const exitOpacity = lerp(cycleFrame, [exitStart, cycleDuration], [1, 0], EASE.smooth);
+            const exitY = currentIndex >= finalIndex ? 0 : lerp(cycleT, [exitStart, cycleDuration], [0, -30], EASE.smooth);
+            const exitOpacity = currentIndex >= finalIndex ? 1 : lerp(cycleT, [exitStart, cycleDuration], [1, 0], EASE.smooth);
 
-            const y = cycleFrame < cycleDuration - 10 ? enterY : exitY;
-            const opacity = cycleFrame < cycleDuration - 10 ? enterOpacity : exitOpacity;
+            const y = currentIndex >= finalIndex ? 0 : (cycleT < cycleDuration - 10 ? enterY : exitY);
+            const opacity = currentIndex >= finalIndex ? 1 : (cycleT < cycleDuration - 10 ? enterOpacity : exitOpacity);
 
             return (
               <div
@@ -697,31 +656,29 @@ export const Roller_Typewriter: React.FC<{
 
   const words = ["amazing", "stunning", "powerful", "seamless"];
   const cycleDuration = 35;
+  const finalIndex = words.length - 1;
 
-  const rawIndex = (frame - startDelay) / cycleDuration;
-  const currentIndex = Math.floor(rawIndex) % words.length;
+  const t = frame - startDelay;
+  const currentIndex = Math.min(Math.floor(t / cycleDuration), finalIndex);
   const currentWord = words[currentIndex];
+  const cycleT = currentIndex >= finalIndex ? cycleDuration : t % cycleDuration;
 
-  const cycleFrame = (frame - startDelay) % cycleDuration;
-
-  // 削除フェーズ → 入力フェーズ
   const deleteEnd = 12;
   const typeStart = 15;
 
   let displayText = "";
   let showCursor = true;
 
-  if (cycleFrame < deleteEnd) {
-    // 削除中
-    const prevWord = words[(currentIndex - 1 + words.length) % words.length];
-    const charsToShow = Math.max(0, prevWord.length - Math.floor(cycleFrame * 1.2));
+  if (currentIndex >= finalIndex) {
+    // 最終状態：全文字表示、カーソル点滅
+    displayText = currentWord;
+    showCursor = Math.floor(frame / 15) % 2 === 0;
+  } else if (cycleT < deleteEnd) {
+    const prevWord = words[Math.max(0, currentIndex - 1)];
+    const charsToShow = Math.max(0, prevWord.length - Math.floor(cycleT * 1.2));
     displayText = prevWord.slice(0, charsToShow);
-  } else if (cycleFrame >= typeStart) {
-    // 入力中
-    const charsTyped = Math.min(
-      currentWord.length,
-      Math.floor((cycleFrame - typeStart) * 0.8)
-    );
+  } else if (cycleT >= typeStart) {
+    const charsTyped = Math.min(currentWord.length, Math.floor((cycleT - typeStart) * 0.8));
     displayText = currentWord.slice(0, charsTyped);
     showCursor = charsTyped < currentWord.length || Math.floor(frame / 8) % 2 === 0;
   }
@@ -776,19 +733,18 @@ export const Roller_Liquid: React.FC<{
 
   const words = ["FLOW", "FORM", "FLUX", "FUSE"];
   const cycleDuration = 32;
+  const finalIndex = words.length - 1;
 
-  const rawIndex = (frame - startDelay) / cycleDuration;
-  const currentIndex = Math.floor(rawIndex) % words.length;
-  const nextIndex = (currentIndex + 1) % words.length;
+  const t = frame - startDelay;
+  const currentIndex = Math.min(Math.floor(t / cycleDuration), finalIndex);
+  const nextIndex = Math.min(currentIndex + 1, finalIndex);
+  const cycleT = currentIndex >= finalIndex ? 0 : t % cycleDuration;
 
-  const cycleFrame = (frame - startDelay) % cycleDuration;
-
-  // 流体効果
   const morphStart = cycleDuration - 12;
-  const isMorphing = cycleFrame >= morphStart;
+  const isMorphing = currentIndex < finalIndex && cycleT >= morphStart;
 
   const morphProgress = isMorphing
-    ? lerp(cycleFrame, [morphStart, cycleDuration], [0, 1], EASE.smooth)
+    ? lerp(cycleT, [morphStart, cycleDuration], [0, 1], EASE.smooth)
     : 0;
 
   // SVGフィルター用の乱れ
@@ -889,24 +845,19 @@ export const Roller_VerticalList: React.FC<{
   const words = ["Speed", "Quality", "Value", "Trust"];
   const itemHeight = 70;
   const cycleDuration = 25;
+  const finalIndex = words.length - 1;
 
-  const scrollProgress = spring({
-    frame: frame - startDelay,
-    fps,
-    config: { damping: 20, stiffness: 80 },
-  });
+  const t = frame - startDelay;
+  const scrollProgress = spring({ frame: t, fps, config: { damping: 20, stiffness: 80 } });
 
-  // 連続スクロール
-  const rawIndex = (frame - startDelay) / cycleDuration;
-  const currentIndex = Math.floor(rawIndex) % words.length;
+  const currentIndex = Math.min(Math.floor(t / cycleDuration), finalIndex);
+  const cycleT = currentIndex >= finalIndex ? cycleDuration : t % cycleDuration;
 
-  const cycleProgress = spring({
-    frame: (frame - startDelay) % cycleDuration,
-    fps,
-    config: { damping: 15, stiffness: 200 },
-  });
+  const cycleProgress = spring({ frame: cycleT, fps, config: { damping: 15, stiffness: 200 } });
 
-  const scrollY = currentIndex * itemHeight + cycleProgress * itemHeight;
+  const scrollY = currentIndex >= finalIndex
+    ? finalIndex * itemHeight
+    : currentIndex * itemHeight + cycleProgress * itemHeight;
 
   return (
     <AbsoluteFill style={{ background: "#0a0a0a" }}>
@@ -1005,18 +956,18 @@ export const Roller_Drum: React.FC<{
 
   const words = ["Today", "Tomorrow", "Forever", "Always"];
   const cycleDuration = 28;
+  const finalIndex = words.length - 1;
 
-  const rawIndex = (frame - startDelay) / cycleDuration;
-  const currentIndex = Math.floor(rawIndex) % words.length;
+  const t = frame - startDelay;
+  const currentIndex = Math.min(Math.floor(t / cycleDuration), finalIndex);
+  const cycleT = currentIndex >= finalIndex ? cycleDuration : t % cycleDuration;
 
-  const rotationProgress = spring({
-    frame: (frame - startDelay) % cycleDuration,
-    fps,
-    config: { damping: 15, stiffness: 150 },
-  });
+  const rotationProgress = spring({ frame: cycleT, fps, config: { damping: 15, stiffness: 150 } });
 
-  const anglePerItem = 90; // 各アイテム間の角度
-  const baseRotation = currentIndex * anglePerItem + rotationProgress * anglePerItem;
+  const anglePerItem = 90;
+  const baseRotation = currentIndex >= finalIndex
+    ? finalIndex * anglePerItem
+    : currentIndex * anglePerItem + rotationProgress * anglePerItem;
 
   return (
     <AbsoluteFill style={{ background: "#1a1a1a" }}>
@@ -1101,16 +1052,15 @@ export const Roller_MaskSlide: React.FC<{
 
   const words = ["INSPIRE", "IMAGINE", "INNOVATE", "IMPACT"];
   const cycleDuration = 30;
+  const finalIndex = words.length - 1;
 
-  const rawIndex = (frame - startDelay) / cycleDuration;
-  const currentIndex = Math.floor(rawIndex) % words.length;
-  const nextIndex = (currentIndex + 1) % words.length;
+  const t = frame - startDelay;
+  const currentIndex = Math.min(Math.floor(t / cycleDuration), finalIndex);
+  const nextIndex = Math.min(currentIndex + 1, finalIndex);
+  const cycleT = currentIndex >= finalIndex ? 0 : t % cycleDuration;
 
-  const cycleFrame = (frame - startDelay) % cycleDuration;
-
-  // マスクの位置（右から左へ）
-  const maskProgress = lerp(cycleFrame, [cycleDuration - 15, cycleDuration], [0, 100], EASE.smooth);
-  const isTransitioning = cycleFrame >= cycleDuration - 15;
+  const maskProgress = currentIndex >= finalIndex ? 0 : lerp(cycleT, [cycleDuration - 15, cycleDuration], [0, 100], EASE.smooth);
+  const isTransitioning = currentIndex < finalIndex && cycleT >= cycleDuration - 15;
 
   return (
     <AbsoluteFill style={{ background: "#0a0a0a" }}>
@@ -1185,7 +1135,7 @@ export const Roller_MaskSlide: React.FC<{
         >
           <div
             style={{
-              width: `${(cycleFrame / cycleDuration) * 100}%`,
+              width: `${(cycleT / cycleDuration) * 100}%`,
               height: "100%",
               background: "#6366f1",
             }}

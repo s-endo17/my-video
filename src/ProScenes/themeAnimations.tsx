@@ -1642,7 +1642,7 @@ export const Theme_Boho: React.FC<{
 };
 
 // ===================
-// 17. 3D Glass - 立体的なガラス効果
+// 17. 3D Glass - 立体的なガラス効果（厚みのある本物のガラス）
 // ===================
 export const Theme_3DGlass: React.FC<{
   startDelay?: number;
@@ -1660,6 +1660,12 @@ export const Theme_3DGlass: React.FC<{
 
   const rotateX = 15 + Math.sin((frame - startDelay) * 0.03) * 5;
   const rotateY = -20 + Math.cos((frame - startDelay) * 0.02) * 8;
+
+  // ガラスの厚み
+  const glassThickness = 25;
+  const cardWidth = 400;
+  const cardHeight = 280;
+  const borderRadius = 24;
 
   return (
     <AbsoluteFill
@@ -1693,114 +1699,301 @@ export const Theme_3DGlass: React.FC<{
         }}
       />
 
-      {/* 3Dガラスカード */}
+      {/* 3Dガラスカード - パースペクティブコンテナ */}
       <div
         style={{
           position: "absolute",
           left: "50%",
           top: "50%",
-          transform: `
-            translate(-50%, -50%)
-            translateY(${floatY}px)
-            perspective(1000px)
-            rotateX(${rotateX}deg)
-            rotateY(${rotateY}deg)
-            scale(${glassProgress})
-          `,
+          perspective: 1200,
           transformStyle: "preserve-3d",
         }}
       >
-        {/* ガラスパネル */}
         <div
           style={{
-            width: 400,
-            height: 280,
-            background: "rgba(255, 255, 255, 0.15)",
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
-            borderRadius: 24,
-            border: "1px solid rgba(255, 255, 255, 0.3)",
-            boxShadow: `
-              0 8px 32px rgba(0, 0, 0, 0.2),
-              inset 0 1px 0 rgba(255, 255, 255, 0.4),
-              inset 0 -1px 0 rgba(0, 0, 0, 0.1)
+            transform: `
+              translate(-50%, -50%)
+              translateY(${floatY}px)
+              rotateX(${rotateX}deg)
+              rotateY(${rotateY}deg)
+              scale(${glassProgress})
             `,
-            padding: 40,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
+            transformStyle: "preserve-3d",
           }}
         >
-          {/* 光沢ハイライト */}
+          {/* ===== 厚みのあるガラス本体 ===== */}
+          
+          {/* 前面ガラス */}
           <div
             style={{
               position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              height: "50%",
-              background: "linear-gradient(180deg, rgba(255,255,255,0.2) 0%, transparent 100%)",
-              borderRadius: "24px 24px 0 0",
-              pointerEvents: "none",
+              width: cardWidth,
+              height: cardHeight,
+              background: "linear-gradient(145deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.08) 100%)",
+              backdropFilter: "blur(20px)",
+              WebkitBackdropFilter: "blur(20px)",
+              borderRadius,
+              border: "1px solid rgba(255, 255, 255, 0.5)",
+              transform: `translateZ(${glassThickness / 2}px)`,
+              boxShadow: `
+                inset 0 2px 4px rgba(255, 255, 255, 0.6),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.05)
+              `,
+            }}
+          >
+            {/* 上部のスペキュラーハイライト（光沢反射） */}
+            <div
+              style={{
+                position: "absolute",
+                top: 8,
+                left: 20,
+                right: 20,
+                height: 60,
+                background: "linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.1) 50%, transparent 100%)",
+                borderRadius: "20px 20px 50% 50%",
+                pointerEvents: "none",
+              }}
+            />
+            
+            {/* 斜めの光沢ストライプ */}
+            <div
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                background: "linear-gradient(125deg, transparent 30%, rgba(255,255,255,0.15) 45%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0.15) 55%, transparent 70%)",
+                borderRadius,
+                pointerEvents: "none",
+              }}
+            />
+
+            {/* コンテンツ */}
+            <div style={{ padding: 40, position: "relative", zIndex: 1 }}>
+              <div
+                style={{
+                  fontFamily: font,
+                  fontSize: 14,
+                  color: "rgba(255, 255, 255, 0.8)",
+                  letterSpacing: 3,
+                  marginBottom: 15,
+                  textShadow: "0 1px 2px rgba(0,0,0,0.2)",
+                }}
+              >
+                PREMIUM
+              </div>
+              <div
+                style={{
+                  fontFamily: font,
+                  fontSize: 48,
+                  fontWeight: 700,
+                  color: "#ffffff",
+                  lineHeight: 1.1,
+                  textShadow: "0 2px 10px rgba(0,0,0,0.3), 0 1px 3px rgba(0,0,0,0.2)",
+                }}
+              >
+                Glass
+                <br />
+                Morphism
+              </div>
+            </div>
+          </div>
+
+          {/* 背面ガラス */}
+          <div
+            style={{
+              position: "absolute",
+              width: cardWidth,
+              height: cardHeight,
+              background: "linear-gradient(145deg, rgba(180, 160, 200, 0.4) 0%, rgba(140, 120, 180, 0.3) 100%)",
+              borderRadius,
+              transform: `translateZ(${-glassThickness / 2}px)`,
+              boxShadow: "0 20px 60px rgba(0, 0, 0, 0.4)",
             }}
           />
 
+          {/* 右側面（厚み） */}
           <div
             style={{
-              fontFamily: font,
-              fontSize: 14,
-              color: "rgba(255, 255, 255, 0.7)",
-              letterSpacing: 3,
-              marginBottom: 15,
+              position: "absolute",
+              width: glassThickness,
+              height: cardHeight - borderRadius * 2,
+              top: borderRadius,
+              left: cardWidth - glassThickness / 2,
+              background: "linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0%, rgba(200, 180, 220, 0.5) 50%, rgba(160, 140, 180, 0.4) 100%)",
+              transform: `rotateY(90deg) translateZ(${cardWidth / 2 - glassThickness / 2}px)`,
+              boxShadow: "inset -2px 0 4px rgba(255,255,255,0.3)",
             }}
-          >
-            PREMIUM
-          </div>
+          />
+
+          {/* 左側面（厚み） */}
           <div
             style={{
-              fontFamily: font,
-              fontSize: 48,
-              fontWeight: 700,
-              color: "#ffffff",
-              lineHeight: 1.1,
-              textShadow: "0 2px 10px rgba(0,0,0,0.2)",
+              position: "absolute",
+              width: glassThickness,
+              height: cardHeight - borderRadius * 2,
+              top: borderRadius,
+              left: -glassThickness / 2,
+              background: "linear-gradient(90deg, rgba(160, 140, 180, 0.4) 0%, rgba(200, 180, 220, 0.5) 50%, rgba(255, 255, 255, 0.2) 100%)",
+              transform: `rotateY(90deg) translateZ(${-cardWidth / 2 + glassThickness / 2}px)`,
+              boxShadow: "inset 2px 0 4px rgba(255,255,255,0.3)",
             }}
-          >
-            Glass
-            <br />
-            Morphism
-          </div>
+          />
+
+          {/* 上側面（厚み） */}
+          <div
+            style={{
+              position: "absolute",
+              width: cardWidth - borderRadius * 2,
+              height: glassThickness,
+              left: borderRadius,
+              top: -glassThickness / 2,
+              background: "linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(220, 200, 240, 0.4) 100%)",
+              transform: `rotateX(90deg) translateZ(${cardHeight / 2 - glassThickness / 2}px)`,
+              boxShadow: "inset 0 2px 4px rgba(255,255,255,0.5)",
+            }}
+          />
+
+          {/* 下側面（厚み） */}
+          <div
+            style={{
+              position: "absolute",
+              width: cardWidth - borderRadius * 2,
+              height: glassThickness,
+              left: borderRadius,
+              bottom: -glassThickness / 2,
+              background: "linear-gradient(180deg, rgba(180, 160, 200, 0.3) 0%, rgba(100, 80, 120, 0.4) 100%)",
+              transform: `rotateX(90deg) translateZ(${-cardHeight / 2 + glassThickness / 2}px)`,
+            }}
+          />
+
+          {/* エッジハイライト（前面上端） */}
+          <div
+            style={{
+              position: "absolute",
+              width: cardWidth - 40,
+              height: 2,
+              left: 20,
+              top: 0,
+              background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.8) 20%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.8) 80%, transparent 100%)",
+              borderRadius: 1,
+              transform: `translateZ(${glassThickness / 2 + 1}px)`,
+            }}
+          />
+
+          {/* エッジハイライト（前面左端） */}
+          <div
+            style={{
+              position: "absolute",
+              width: 2,
+              height: cardHeight - 60,
+              left: 0,
+              top: 30,
+              background: "linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.6) 20%, rgba(255,255,255,0.4) 80%, transparent 100%)",
+              borderRadius: 1,
+              transform: `translateZ(${glassThickness / 2 + 1}px)`,
+            }}
+          />
         </div>
 
-        {/* 浮いている小さなガラス球 */}
+        {/* 浮いている3Dガラス球（大） */}
         <div
           style={{
             position: "absolute",
             top: -60,
-            right: -40,
+            right: -240,
             width: 80,
             height: 80,
             borderRadius: "50%",
-            background: "rgba(255, 255, 255, 0.2)",
-            backdropFilter: "blur(10px)",
-            border: "1px solid rgba(255, 255, 255, 0.3)",
-            transform: `translateZ(50px) translateY(${floatY * 1.5}px)`,
+            transformStyle: "preserve-3d",
+            transform: `
+              translateY(${floatY * 1.5}px)
+              rotateX(${rotateX}deg)
+              rotateY(${rotateY}deg)
+              scale(${glassProgress})
+            `,
           }}
-        />
+        >
+          {/* 球の本体 */}
+          <div
+            style={{
+              position: "absolute",
+              width: "100%",
+              height: "100%",
+              borderRadius: "50%",
+              background: "radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.2) 40%, rgba(200, 180, 220, 0.3) 100%)",
+              backdropFilter: "blur(10px)",
+              border: "1px solid rgba(255, 255, 255, 0.5)",
+              boxShadow: `
+                inset -10px -10px 20px rgba(0, 0, 0, 0.1),
+                inset 5px 5px 15px rgba(255, 255, 255, 0.4),
+                0 10px 30px rgba(0, 0, 0, 0.2)
+              `,
+            }}
+          />
+          {/* 球のスペキュラーハイライト */}
+          <div
+            style={{
+              position: "absolute",
+              top: "15%",
+              left: "20%",
+              width: "30%",
+              height: "20%",
+              borderRadius: "50%",
+              background: "rgba(255, 255, 255, 0.7)",
+              filter: "blur(3px)",
+            }}
+          />
+        </div>
+
+        {/* 浮いている3Dガラス球（小） */}
         <div
           style={{
             position: "absolute",
             bottom: -30,
-            left: -50,
+            left: -250,
             width: 50,
             height: 50,
             borderRadius: "50%",
-            background: "rgba(255, 255, 255, 0.15)",
-            backdropFilter: "blur(8px)",
-            border: "1px solid rgba(255, 255, 255, 0.2)",
-            transform: `translateZ(30px) translateY(${floatY * -1.2}px)`,
+            transformStyle: "preserve-3d",
+            transform: `
+              translateY(${floatY * -1.2}px)
+              rotateX(${rotateX}deg)
+              rotateY(${rotateY}deg)
+              scale(${glassProgress})
+            `,
           }}
-        />
+        >
+          <div
+            style={{
+              position: "absolute",
+              width: "100%",
+              height: "100%",
+              borderRadius: "50%",
+              background: "radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.15) 40%, rgba(180, 160, 200, 0.25) 100%)",
+              backdropFilter: "blur(8px)",
+              border: "1px solid rgba(255, 255, 255, 0.4)",
+              boxShadow: `
+                inset -6px -6px 12px rgba(0, 0, 0, 0.1),
+                inset 3px 3px 10px rgba(255, 255, 255, 0.3),
+                0 8px 20px rgba(0, 0, 0, 0.15)
+              `,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              top: "15%",
+              left: "20%",
+              width: "25%",
+              height: "15%",
+              borderRadius: "50%",
+              background: "rgba(255, 255, 255, 0.6)",
+              filter: "blur(2px)",
+            }}
+          />
+        </div>
       </div>
 
       {/* ラベル */}

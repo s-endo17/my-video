@@ -1,5 +1,5 @@
 /**
- * ProScenes - 136種類のプロフェッショナルシーン集
+ * ProScenes - 146種類のプロフェッショナルシーン集
  *
  * テーマ別に分割されたショーケース
  */
@@ -261,6 +261,20 @@ import {
   Roller_GradientWave,
 } from "./textRollerAnimations";
 
+// リキッドアニメーション (10)
+import {
+  Liquid_InkSplash,
+  Liquid_Blob,
+  Liquid_Swirl,
+  Liquid_Splatter,
+  Liquid_CalligraphyInk,
+  Liquid_WaterDrop,
+  Liquid_MorphBlob,
+  Liquid_FluidWave,
+  Liquid_OilSpill,
+  Liquid_PaintDrip,
+} from "./liquidAnimations";
+
 // ===================
 // 定数
 // ===================
@@ -505,6 +519,19 @@ const rollerScenes = [
   { id: "roller-gradientwave", Component: Roller_GradientWave },
 ];
 
+const liquidScenes = [
+  { id: "liquid-inksplash", Component: Liquid_InkSplash },
+  { id: "liquid-blob", Component: Liquid_Blob },
+  { id: "liquid-swirl", Component: Liquid_Swirl },
+  { id: "liquid-splatter", Component: Liquid_Splatter },
+  { id: "liquid-calligraphy", Component: Liquid_CalligraphyInk },
+  { id: "liquid-waterdrop", Component: Liquid_WaterDrop },
+  { id: "liquid-morphblob", Component: Liquid_MorphBlob },
+  { id: "liquid-fluidwave", Component: Liquid_FluidWave },
+  { id: "liquid-oilspill", Component: Liquid_OilSpill },
+  { id: "liquid-paintdrip", Component: Liquid_PaintDrip },
+];
+
 // 全シーン
 const allScenes = [
   ...textScenes,
@@ -522,6 +549,7 @@ const allScenes = [
   ...listScenes,
   ...themeScenes,
   ...rollerScenes,
+  ...liquidScenes,
 ];
 
 // ===================
@@ -542,6 +570,7 @@ export const DEMO_SHOWCASE_DURATION = demoScenes.length * SCENE_DURATION;
 export const LIST_SHOWCASE_DURATION = listScenes.length * SCENE_DURATION;
 export const THEME_SHOWCASE_DURATION = themeScenes.length * SCENE_DURATION;
 export const ROLLER_SHOWCASE_DURATION = rollerScenes.length * ROLLER_SCENE_DURATION;
+export const LIQUID_SHOWCASE_DURATION = liquidScenes.length * SCENE_DURATION;
 export const PRO_SHOWCASE_DURATION = allScenes.length * SCENE_DURATION;
 
 // ===================
@@ -585,6 +614,7 @@ export const DemoShowcase = createShowcase(demoScenes);
 export const ListShowcase = createShowcase(listScenes);
 export const ThemeShowcase = createShowcase(themeScenes);
 export const RollerShowcase = createShowcase(rollerScenes, ROLLER_SCENE_DURATION);
+export const LiquidShowcase = createShowcase(liquidScenes);
 
 // ===================
 // 全シーンショーケース
@@ -800,4 +830,15 @@ export {
   Roller_3DCarousel,
   Roller_SplitFlap,
   Roller_GradientWave,
+  // リキッド
+  Liquid_InkSplash,
+  Liquid_Blob,
+  Liquid_Swirl,
+  Liquid_Splatter,
+  Liquid_CalligraphyInk,
+  Liquid_WaterDrop,
+  Liquid_MorphBlob,
+  Liquid_FluidWave,
+  Liquid_OilSpill,
+  Liquid_PaintDrip,
 };

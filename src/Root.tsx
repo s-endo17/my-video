@@ -14,6 +14,8 @@ import {
   EffectShowcase,
   LAYOUT_SHOWCASE_DURATION,
   LayoutShowcase,
+  LIQUID_SHOWCASE_DURATION,
+  LiquidShowcase,
   LIST_SHOWCASE_DURATION,
   ListShowcase,
   LOGO_SHOWCASE_DURATION,
@@ -193,7 +195,7 @@ export const RemotionRoot: React.FC = () => {
         height={720}
       />
 
-      {/* テキストローラー (12シーン) */}
+      {/* テキストローラー (22シーン) */}
       <Composition
         id="Pro-Roller"
         component={RollerShowcase}
@@ -203,7 +205,17 @@ export const RemotionRoot: React.FC = () => {
         height={720}
       />
 
-      {/* 全164シーン */}
+      {/* リキッド/流体 (10シーン) */}
+      <Composition
+        id="Pro-Liquid"
+        component={LiquidShowcase}
+        durationInFrames={LIQUID_SHOWCASE_DURATION}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      {/* 全146シーン */}
       <Composition
         id="Pro-All"
         component={ProShowcaseAll}
