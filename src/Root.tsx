@@ -1,176 +1,187 @@
 import "./index.css";
 import { Composition } from "remotion";
-import { MyComposition } from "./Composition";
-import { AcliPromo } from "./AcliPromo";
-import { AcliPromoNew, AcliPromoNarrated, TOTAL_DURATION as ACLI_NEW_DURATION } from "./acli-promo";
-import { UltimateShowcase, showcaseSchema } from "./UltimateShowcase";
-import { NarratedShowcase } from "./NarratedShowcase";
-import { SmartHRShowcase } from "./SmartHRShowcase";
-import { CMShowcase } from "./CMShowcase";
-import { ProShowcase } from "./ProShowcase";
-import { MotionGraphics } from "./MotionGraphics";
-import { ArtisticMotion } from "./ArtisticMotion";
-import { ProMotion } from "./ProMotion";
-import { UltimateMotion, TOTAL_DURATION as ULTIMATE_DURATION } from "./UltimateMotion";
-import { ImageShowcase, IMAGE_SHOWCASE_DURATION } from "./UltimateMotion/ImageShowcase";
-import { ProShowcaseAll, PRO_SHOWCASE_DURATION } from "./ProScenes";
-
-// ナレーションデータを読み込み（存在する場合）
-let narrationData: {
-  fps: number;
-  totalDuration: number;
-  totalFrames: number;
-  segments: Array<{
-    id: string;
-    text: string;
-    startTime: number;
-    endTime: number;
-    startFrame: number;
-    endFrame: number;
-  }>;
-} | undefined;
-
-try {
-  // ビルド時にJSONを読み込み（存在しない場合はundefined）
-  narrationData = require("../public/narration.json");
-} catch {
-  // ファイルが存在しない場合はデフォルト値を使用
-  narrationData = undefined;
-}
-
-// UltimateDemo Duration: ≈ 30.5 seconds at 30fps
-// AcliPromo Duration: ≈ 29.3 seconds at 30fps
-// UltimateShowcase Duration: ≈ 28.8 seconds at 30fps
-// NarratedShowcase Duration: ナレーション生成後に自動調整される
+import { AcliPromoNarrated, TOTAL_DURATION as ACLI_DURATION } from "./acli-promo";
+import {
+  // テーマ別コンポジション
+  TextShowcase,
+  TEXT_SHOWCASE_DURATION,
+  ShapeShowcase,
+  SHAPE_SHOWCASE_DURATION,
+  TransitionShowcase,
+  TRANSITION_SHOWCASE_DURATION,
+  DataShowcase,
+  DATA_SHOWCASE_DURATION,
+  EffectShowcase,
+  EFFECT_SHOWCASE_DURATION,
+  UIShowcase,
+  UI_SHOWCASE_DURATION,
+  LogoShowcase,
+  LOGO_SHOWCASE_DURATION,
+  BackgroundShowcase,
+  BACKGROUND_SHOWCASE_DURATION,
+  ParticleShowcase,
+  PARTICLE_SHOWCASE_DURATION,
+  CinematicShowcase,
+  CINEMATIC_SHOWCASE_DURATION,
+  LayoutShowcase,
+  LAYOUT_SHOWCASE_DURATION,
+  DemoShowcase,
+  DEMO_SHOWCASE_DURATION,
+  ListShowcase,
+  LIST_SHOWCASE_DURATION,
+  // 全シーン
+  ProShowcaseAll,
+  PRO_SHOWCASE_DURATION,
+} from "./ProScenes";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition
-        id="UltimateDemo"
-        component={MyComposition}
-        durationInFrames={915}
-        fps={30}
-        width={1280}
-        height={720}
-      />
-      <Composition
-        id="AcliPromo"
-        component={AcliPromo}
-        durationInFrames={880}
-        fps={30}
-        width={1280}
-        height={720}
-      />
-      <Composition
-        id="AcliPromoNew"
-        component={AcliPromoNew}
-        durationInFrames={ACLI_NEW_DURATION}
-        fps={30}
-        width={1280}
-        height={720}
-      />
+      {/* Acli Promo */}
       <Composition
         id="AcliPromoNarrated"
         component={AcliPromoNarrated}
-        durationInFrames={ACLI_NEW_DURATION}
+        durationInFrames={ACLI_DURATION}
         fps={30}
         width={1280}
         height={720}
       />
+
+      {/* ===== Pro Scenes（テーマ別） ===== */}
+
+      {/* テキストアニメーション (12シーン) */}
       <Composition
-        id="UltimateShowcase"
-        component={UltimateShowcase}
-        schema={showcaseSchema}
-        defaultProps={{
-          title: "REMOTION",
-          subtitle: "Ultimate Showcase",
-          accentColor: "#6366f1",
-          showBgm: false,
-        }}
-        durationInFrames={865}
+        id="Pro-Text"
+        component={TextShowcase}
+        durationInFrames={TEXT_SHOWCASE_DURATION}
         fps={30}
         width={1280}
         height={720}
       />
+
+      {/* 形状アニメーション (10シーン) */}
       <Composition
-        id="NarratedShowcase"
-        component={NarratedShowcase}
-        defaultProps={{
-          narrationData,
-          showNarration: !!narrationData, // ナレーションデータがある場合のみ音声を再生
-        }}
-        durationInFrames={1405}
+        id="Pro-Shape"
+        component={ShapeShowcase}
+        durationInFrames={SHAPE_SHOWCASE_DURATION}
         fps={30}
         width={1280}
         height={720}
       />
+
+      {/* トランジション (10シーン) */}
       <Composition
-        id="SmartHRShowcase"
-        component={SmartHRShowcase}
-        durationInFrames={840}
+        id="Pro-Transition"
+        component={TransitionShowcase}
+        durationInFrames={TRANSITION_SHOWCASE_DURATION}
         fps={30}
         width={1280}
         height={720}
       />
+
+      {/* データビジュアライゼーション (8シーン) */}
       <Composition
-        id="CMShowcase"
-        component={CMShowcase}
-        durationInFrames={510}
+        id="Pro-Data"
+        component={DataShowcase}
+        durationInFrames={DATA_SHOWCASE_DURATION}
         fps={30}
         width={1280}
         height={720}
       />
+
+      {/* エフェクト (10シーン) */}
       <Composition
-        id="ProShowcase"
-        component={ProShowcase}
-        durationInFrames={480}
+        id="Pro-Effect"
+        component={EffectShowcase}
+        durationInFrames={EFFECT_SHOWCASE_DURATION}
         fps={30}
         width={1280}
         height={720}
       />
+
+      {/* UIアニメーション (10シーン) */}
       <Composition
-        id="MotionGraphics"
-        component={MotionGraphics}
-        durationInFrames={480}
+        id="Pro-UI"
+        component={UIShowcase}
+        durationInFrames={UI_SHOWCASE_DURATION}
         fps={30}
         width={1280}
         height={720}
       />
+
+      {/* ロゴアニメーション (10シーン) */}
       <Composition
-        id="ArtisticMotion"
-        component={ArtisticMotion}
-        durationInFrames={840}
+        id="Pro-Logo"
+        component={LogoShowcase}
+        durationInFrames={LOGO_SHOWCASE_DURATION}
         fps={30}
         width={1280}
         height={720}
       />
+
+      {/* 背景アニメーション (10シーン) */}
       <Composition
-        id="ProMotion"
-        component={ProMotion}
-        durationInFrames={540}
+        id="Pro-Background"
+        component={BackgroundShowcase}
+        durationInFrames={BACKGROUND_SHOWCASE_DURATION}
         fps={30}
         width={1280}
         height={720}
       />
+
+      {/* パーティクル (10シーン) */}
       <Composition
-        id="UltimateMotion"
-        component={UltimateMotion}
-        durationInFrames={ULTIMATE_DURATION}
+        id="Pro-Particle"
+        component={ParticleShowcase}
+        durationInFrames={PARTICLE_SHOWCASE_DURATION}
         fps={30}
         width={1280}
         height={720}
       />
+
+      {/* シネマティック (10シーン) */}
       <Composition
-        id="ImageShowcase"
-        component={ImageShowcase}
-        durationInFrames={IMAGE_SHOWCASE_DURATION}
+        id="Pro-Cinematic"
+        component={CinematicShowcase}
+        durationInFrames={CINEMATIC_SHOWCASE_DURATION}
         fps={30}
         width={1280}
         height={720}
       />
+
+      {/* レイアウト (12シーン) */}
       <Composition
-        id="ProShowcaseAll"
+        id="Pro-Layout"
+        component={LayoutShowcase}
+        durationInFrames={LAYOUT_SHOWCASE_DURATION}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      {/* システムデモ (12シーン) */}
+      <Composition
+        id="Pro-Demo"
+        component={DemoShowcase}
+        durationInFrames={DEMO_SHOWCASE_DURATION}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      {/* リスト/複数要素 (12シーン) */}
+      <Composition
+        id="Pro-List"
+        component={ListShowcase}
+        durationInFrames={LIST_SHOWCASE_DURATION}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      {/* 全136シーン */}
+      <Composition
+        id="Pro-All"
         component={ProShowcaseAll}
         durationInFrames={PRO_SHOWCASE_DURATION}
         fps={30}

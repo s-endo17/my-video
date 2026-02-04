@@ -1,11 +1,15 @@
 /**
- * ProScenes - 100種類のプロフェッショナルシーン集
- * 
- * 全てのアニメーションをまとめたショーケース
+ * ProScenes - 136種類のプロフェッショナルシーン集
+ *
+ * テーマ別に分割されたショーケース
  */
 
 import React from "react";
 import { AbsoluteFill, Sequence } from "remotion";
+
+// ===================
+// インポート
+// ===================
 
 // テキストアニメーション (12)
 import {
@@ -147,7 +151,7 @@ import {
   Cinema_MinimalEnd,
 } from "./cinematicAnimations";
 
-// レイアウト/画面構成アニメーション (12)
+// レイアウトアニメーション (12)
 import {
   Layout_Asymmetric,
   Layout_GiantNumber,
@@ -163,7 +167,7 @@ import {
   Layout_Layered,
 } from "./layoutAnimations";
 
-// システムデモ/スクリーン操作アニメーション (12)
+// デモアニメーション (12)
 import {
   Demo_CursorClick,
   Demo_Scroll,
@@ -179,7 +183,7 @@ import {
   Demo_AddressBar,
 } from "./demoAnimations";
 
-// 複数要素/リスト/箇条書きアニメーション (12)
+// リストアニメーション (12)
 import {
   List_Asymmetric3,
   List_NumberedVertical,
@@ -196,12 +200,14 @@ import {
 } from "./listAnimations";
 
 // ===================
-// シーン定義
+// 定数
 // ===================
 const SCENE_DURATION = 90; // 各シーン3秒
 
-const scenes = [
-  // テキストアニメーション (12)
+// ===================
+// テーマ別シーン配列
+// ===================
+const textScenes = [
   { id: "text-kinetic", Component: Text_Kinetic },
   { id: "text-scramble", Component: Text_Scramble },
   { id: "text-wave", Component: Text_Wave },
@@ -214,8 +220,9 @@ const scenes = [
   { id: "text-counter", Component: Text_Counter },
   { id: "text-gradient", Component: Text_Gradient },
   { id: "text-explode", Component: Text_Explode },
+];
 
-  // シェイプアニメーション (10)
+const shapeScenes = [
   { id: "shape-rings", Component: Shape_SpinningRings },
   { id: "shape-morph", Component: Shape_Morphing },
   { id: "shape-particles", Component: Shape_ParticleField },
@@ -226,8 +233,9 @@ const scenes = [
   { id: "shape-explosion", Component: Shape_Explosion },
   { id: "shape-helix", Component: Shape_Helix },
   { id: "shape-mandala", Component: Shape_Mandala },
+];
 
-  // トランジションアニメーション (10)
+const transitionScenes = [
   { id: "trans-blinds", Component: Trans_Blinds },
   { id: "trans-circle", Component: Trans_CircleWipe },
   { id: "trans-diagonal", Component: Trans_DiagonalSlice },
@@ -238,8 +246,9 @@ const scenes = [
   { id: "trans-flash", Component: Trans_Flash },
   { id: "trans-shutter", Component: Trans_Shutter },
   { id: "trans-liquid", Component: Trans_LiquidMorph },
+];
 
-  // データアニメーション (8)
+const dataScenes = [
   { id: "data-bar", Component: Data_BarChart },
   { id: "data-line", Component: Data_LineChart },
   { id: "data-pie", Component: Data_PieChart },
@@ -248,8 +257,9 @@ const scenes = [
   { id: "data-timeline", Component: Data_Timeline },
   { id: "data-ranking", Component: Data_Ranking },
   { id: "data-gauge", Component: Data_Gauge },
+];
 
-  // エフェクトアニメーション (10)
+const effectScenes = [
   { id: "effect-grain", Component: Effect_FilmGrain },
   { id: "effect-leak", Component: Effect_LightLeak },
   { id: "effect-chroma", Component: Effect_ChromaticAberration },
@@ -260,8 +270,9 @@ const scenes = [
   { id: "effect-matrix", Component: Effect_Matrix },
   { id: "effect-kaleidoscope", Component: Effect_Kaleidoscope },
   { id: "effect-duotone", Component: Effect_Duotone },
+];
 
-  // UIアニメーション (10)
+const uiScenes = [
   { id: "ui-button", Component: UI_Button },
   { id: "ui-card", Component: UI_Card },
   { id: "ui-modal", Component: UI_Modal },
@@ -272,8 +283,9 @@ const scenes = [
   { id: "ui-loading", Component: UI_Loading },
   { id: "ui-tabs", Component: UI_Tabs },
   { id: "ui-form", Component: UI_Form },
+];
 
-  // ロゴアニメーション (10)
+const logoScenes = [
   { id: "logo-stroke", Component: Logo_Stroke },
   { id: "logo-3drotate", Component: Logo_3DRotate },
   { id: "logo-particles", Component: Logo_Particles },
@@ -284,8 +296,9 @@ const scenes = [
   { id: "logo-lighttrail", Component: Logo_LightTrail },
   { id: "logo-stamp", Component: Logo_Stamp },
   { id: "logo-neon", Component: Logo_NeonSign },
+];
 
-  // 背景アニメーション (10)
+const backgroundScenes = [
   { id: "bg-gradient", Component: BG_FlowingGradient },
   { id: "bg-waves", Component: BG_Waves },
   { id: "bg-geometric", Component: BG_Geometric },
@@ -296,8 +309,9 @@ const scenes = [
   { id: "bg-noise", Component: BG_NoiseTexture },
   { id: "bg-mesh", Component: BG_MeshGradient },
   { id: "bg-perspective", Component: BG_PerspectiveGrid },
+];
 
-  // パーティクルアニメーション (10)
+const particleScenes = [
   { id: "particle-confetti", Component: Particle_Confetti },
   { id: "particle-snow", Component: Particle_Snow },
   { id: "particle-sparks", Component: Particle_Sparks },
@@ -308,8 +322,9 @@ const scenes = [
   { id: "particle-sakura", Component: Particle_Sakura },
   { id: "particle-fireworks", Component: Particle_Fireworks },
   { id: "particle-magnetic", Component: Particle_MagneticField },
+];
 
-  // シネマティックアニメーション (10)
+const cinematicScenes = [
   { id: "cinema-epic", Component: Cinema_Epic },
   { id: "cinema-horror", Component: Cinema_Horror },
   { id: "cinema-romance", Component: Cinema_Romance },
@@ -320,8 +335,9 @@ const scenes = [
   { id: "cinema-anime", Component: Cinema_Anime },
   { id: "cinema-vintage", Component: Cinema_Vintage },
   { id: "cinema-minimal", Component: Cinema_MinimalEnd },
+];
 
-  // レイアウト/画面構成アニメーション (12)
+const layoutScenes = [
   { id: "layout-asymmetric", Component: Layout_Asymmetric },
   { id: "layout-giantnumber", Component: Layout_GiantNumber },
   { id: "layout-split", Component: Layout_SplitContrast },
@@ -334,8 +350,9 @@ const scenes = [
   { id: "layout-whitespace", Component: Layout_Whitespace },
   { id: "layout-gridbreak", Component: Layout_GridBreak },
   { id: "layout-layered", Component: Layout_Layered },
+];
 
-  // システムデモ/スクリーン操作アニメーション (12)
+const demoScenes = [
   { id: "demo-cursorclick", Component: Demo_CursorClick },
   { id: "demo-scroll", Component: Demo_Scroll },
   { id: "demo-zoomfocus", Component: Demo_ZoomFocus },
@@ -348,8 +365,9 @@ const scenes = [
   { id: "demo-wizard", Component: Demo_Wizard },
   { id: "demo-searchfilter", Component: Demo_SearchFilter },
   { id: "demo-addressbar", Component: Demo_AddressBar },
+];
 
-  // 複数要素/リスト/箇条書きアニメーション (12)
+const listScenes = [
   { id: "list-asymmetric3", Component: List_Asymmetric3 },
   { id: "list-numberedvertical", Component: List_NumberedVertical },
   { id: "list-staggered", Component: List_Staggered },
@@ -364,14 +382,46 @@ const scenes = [
   { id: "list-herowithlist", Component: List_HeroWithList },
 ];
 
-// 総フレーム数
-export const PRO_SHOWCASE_DURATION = scenes.length * SCENE_DURATION;
+// 全シーン
+const allScenes = [
+  ...textScenes,
+  ...shapeScenes,
+  ...transitionScenes,
+  ...dataScenes,
+  ...effectScenes,
+  ...uiScenes,
+  ...logoScenes,
+  ...backgroundScenes,
+  ...particleScenes,
+  ...cinematicScenes,
+  ...layoutScenes,
+  ...demoScenes,
+  ...listScenes,
+];
 
 // ===================
-// メインコンポジション
+// Duration エクスポート
 // ===================
-export const ProShowcaseAll: React.FC = () => {
-  return (
+export const TEXT_SHOWCASE_DURATION = textScenes.length * SCENE_DURATION;
+export const SHAPE_SHOWCASE_DURATION = shapeScenes.length * SCENE_DURATION;
+export const TRANSITION_SHOWCASE_DURATION = transitionScenes.length * SCENE_DURATION;
+export const DATA_SHOWCASE_DURATION = dataScenes.length * SCENE_DURATION;
+export const EFFECT_SHOWCASE_DURATION = effectScenes.length * SCENE_DURATION;
+export const UI_SHOWCASE_DURATION = uiScenes.length * SCENE_DURATION;
+export const LOGO_SHOWCASE_DURATION = logoScenes.length * SCENE_DURATION;
+export const BACKGROUND_SHOWCASE_DURATION = backgroundScenes.length * SCENE_DURATION;
+export const PARTICLE_SHOWCASE_DURATION = particleScenes.length * SCENE_DURATION;
+export const CINEMATIC_SHOWCASE_DURATION = cinematicScenes.length * SCENE_DURATION;
+export const LAYOUT_SHOWCASE_DURATION = layoutScenes.length * SCENE_DURATION;
+export const DEMO_SHOWCASE_DURATION = demoScenes.length * SCENE_DURATION;
+export const LIST_SHOWCASE_DURATION = listScenes.length * SCENE_DURATION;
+export const PRO_SHOWCASE_DURATION = allScenes.length * SCENE_DURATION;
+
+// ===================
+// ショーケースファクトリー
+// ===================
+const createShowcase = (scenes: Array<{ id: string; Component: React.FC<{ startDelay?: number }> }>) => {
+  const Showcase: React.FC = () => (
     <AbsoluteFill style={{ background: "#0a0a0a" }}>
       {scenes.map((scene, index) => (
         <Sequence
@@ -384,10 +434,33 @@ export const ProShowcaseAll: React.FC = () => {
       ))}
     </AbsoluteFill>
   );
+  return Showcase;
 };
 
 // ===================
-// 個別エクスポート
+// テーマ別ショーケース
+// ===================
+export const TextShowcase = createShowcase(textScenes);
+export const ShapeShowcase = createShowcase(shapeScenes);
+export const TransitionShowcase = createShowcase(transitionScenes);
+export const DataShowcase = createShowcase(dataScenes);
+export const EffectShowcase = createShowcase(effectScenes);
+export const UIShowcase = createShowcase(uiScenes);
+export const LogoShowcase = createShowcase(logoScenes);
+export const BackgroundShowcase = createShowcase(backgroundScenes);
+export const ParticleShowcase = createShowcase(particleScenes);
+export const CinematicShowcase = createShowcase(cinematicScenes);
+export const LayoutShowcase = createShowcase(layoutScenes);
+export const DemoShowcase = createShowcase(demoScenes);
+export const ListShowcase = createShowcase(listScenes);
+
+// ===================
+// 全シーンショーケース
+// ===================
+export const ProShowcaseAll = createShowcase(allScenes);
+
+// ===================
+// 個別エクスポート（必要に応じて使用）
 // ===================
 export {
   // テキスト
@@ -513,7 +586,7 @@ export {
   Layout_Whitespace,
   Layout_GridBreak,
   Layout_Layered,
-  // デモ/スクリーン操作
+  // デモ
   Demo_CursorClick,
   Demo_Scroll,
   Demo_ZoomFocus,
@@ -526,7 +599,7 @@ export {
   Demo_Wizard,
   Demo_SearchFilter,
   Demo_AddressBar,
-  // リスト/複数要素
+  // リスト
   List_Asymmetric3,
   List_NumberedVertical,
   List_Staggered,
