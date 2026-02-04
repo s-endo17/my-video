@@ -1197,98 +1197,83 @@ export const Roller_MaskSlide: React.FC<{
 };
 
 // ===================
-// 13. スロットリビール - ゆっくり→高速→減速→キャッチコピー
+// 13. スロットリビール - 「New [X]」形式でゆっくり→高速→キャッチコピー
 // ===================
 export const Roller_SlotReveal: React.FC<{
   startDelay?: number;
 }> = ({ startDelay = 0 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
 
-  // ワードリスト（最後がキャッチコピー）
+  const prefix = "New";
   const words = [
-    "Innovation",
-    "Technology",
-    "Solutions",
-    "Excellence",
-    "Performance",
-    "Quality",
+    "Feature",
+    "Product",
+    "Design",
+    "Service",
+    "Solution",
+    "Platform",
+    "Experience",
+    "Vision",
     "Future",
-    "Transform",
-    "Elevate",
-    "Your Business", // 最終キャッチコピー
+    "Beginning",
   ];
 
-  const wordHeight = 90;
-  // totalDuration = 90 (3秒)
-
-  // フェーズ分け
-  // Phase 1: ゆっくりスタート (0-20f)
-  // Phase 2: 加速 (20-40f)
-  // Phase 3: 高速回転 (40-60f)
-  // Phase 4: 減速 (60-80f)
-  // Phase 5: 停止・強調 (80-90f)
-
+  const wordHeight = 100;
   const t = frame - startDelay;
+  const finalIndex = words.length - 1;
 
-  let scrollSpeed = 0;
-  let currentScroll = 0;
+  // 連続的なスクロール位置を計算（ピクセル単位）
+  // イージングカーブで滑らかに加速→減速
+  const totalScrollDistance = finalIndex * wordHeight;
 
-  if (t < 0) {
-    currentScroll = 0;
-  } else if (t < 20) {
-    // Phase 1: ゆっくり (0.5 word/sec)
-    scrollSpeed = 0.3;
-    currentScroll = t * scrollSpeed;
-  } else if (t < 40) {
-    // Phase 2: 加速
-    const phase1End = 20 * 0.3;
-    const accelT = t - 20;
-    scrollSpeed = 0.3 + accelT * 0.1; // 加速
-    currentScroll = phase1End + (0.3 * accelT + 0.05 * accelT * accelT);
-  } else if (t < 60) {
-    // Phase 3: 高速回転
-    const phase1End = 20 * 0.3;
-    const phase2End = phase1End + (0.3 * 20 + 0.05 * 20 * 20);
-    const fastT = t - 40;
-    scrollSpeed = 2.5;
-    currentScroll = phase2End + fastT * scrollSpeed;
-  } else if (t < 80) {
-    // Phase 4: 減速
-    const phase1End = 20 * 0.3;
-    const phase2End = phase1End + (0.3 * 20 + 0.05 * 20 * 20);
-    const phase3End = phase2End + 20 * 2.5;
-    const slowT = t - 60;
-    // イージングで減速
-    const decel = Easing.out(Easing.cubic)(slowT / 20);
-    // 最終位置に向かって減速
-    const targetScroll = (words.length - 1) * wordHeight;
-    currentScroll = phase3End + (targetScroll - phase3End) * decel;
-  } else {
-    // Phase 5: 停止
-    currentScroll = (words.length - 1) * wordHeight;
-  }
+  // 全体の進行度を1つのイージングで管理
+  // カスタムイージング：最初ゆっくり→中盤高速→最後ゆっくり
+  // 75fでロール完了（最後をゆっくり）、残り15fは余韻
+  const duration = 75;
+  const progress = Math.min(Math.max(t / duration, 0), 1);
 
-  // バウンス効果（停止時）
-  const bounceProgress =
-    t >= 80
-      ? spring({
-          frame: t - 80,
-          fps: 30,
-          config: { damping: 8, stiffness: 200 },
-        })
-      : 1;
+  // ベジェ曲線でS字カーブを作成（ゆっくり→速く→ゆっくり）
+  const easeInOutCustom = (x: number): number => {
+    if (x < 0.2) {
+      // 最初20%：ゆっくり加速
+      return 0.02 * Math.pow(x / 0.2, 2);
+    } else if (x < 0.4) {
+      // 中盤20%：高速
+      const mid = (x - 0.2) / 0.2;
+      return 0.02 + 0.5 * mid;
+    } else {
+      // 最後60%：ゆっくり減速（Beginningがゆっくり上がってくる）
+      const end = (x - 0.4) / 0.6;
+      return 0.52 + 0.48 * (1 - Math.pow(1 - end, 5));
+    }
+  };
 
-  const finalScale = t >= 80 ? 1 + (1 - bounceProgress) * 0.1 : 1;
+  const easedProgress = easeInOutCustom(progress);
+  const scrollY = easedProgress * totalScrollDistance;
 
-  // 現在表示中のワードインデックス
-  const displayIndex = Math.min(
-    Math.floor(currentScroll / wordHeight),
-    words.length - 1
-  );
-  const offset = currentScroll % wordHeight;
+  // スプリングで最終停止を滑らかに
+  const isStopping = t >= duration - 15;
+  const springScroll = isStopping
+    ? spring({
+        frame: t - (duration - 15),
+        fps,
+        config: { damping: 20, stiffness: 150 },
+      })
+    : 0;
 
-  // 停止後のグロー効果
-  const glowIntensity = t >= 85 ? lerp(t, [85, 90], [0, 1], EASE.out) : 0;
+  // 最終スクロール位置
+  const targetScroll = totalScrollDistance;
+  const finalScroll = isStopping
+    ? scrollY + (targetScroll - scrollY) * springScroll
+    : scrollY;
+
+  // 現在表示するワードとオフセット
+  const currentIndex = Math.floor(finalScroll / wordHeight);
+  const offsetY = finalScroll % wordHeight;
+
+  const displayIndex = Math.min(currentIndex, finalIndex);
+  const nextIndex = Math.min(displayIndex + 1, finalIndex);
 
   return (
     <AbsoluteFill style={{ background: "#0a0a0a" }}>
@@ -1298,32 +1283,34 @@ export const Roller_SlotReveal: React.FC<{
           left: "50%",
           top: "50%",
           transform: "translate(-50%, -50%)",
-          textAlign: "center",
+          display: "flex",
+          alignItems: "center",
+          gap: 20,
         }}
       >
         {/* 固定テキスト */}
         <div
           style={{
             fontFamily: font,
-            fontSize: 24,
+            fontSize: 64,
             fontWeight: 300,
-            color: "#666666",
-            marginBottom: 20,
-            opacity: lerp(t, [0, 20], [0, 1]),
+            color: "#ffffff",
+            opacity: lerp(t, [0, 15], [0, 1]),
           }}
         >
-          We
+          {prefix}
         </div>
 
-        {/* ローラー部分 */}
+        {/* ローラー */}
         <div
           style={{
             height: wordHeight,
             overflow: "hidden",
             position: "relative",
+            minWidth: 500,
           }}
         >
-          {/* 上部グラデーション */}
+          {/* グラデーションマスク */}
           <div
             style={{
               position: "absolute",
@@ -1333,9 +1320,9 @@ export const Roller_SlotReveal: React.FC<{
               height: 20,
               background: "linear-gradient(#0a0a0a, transparent)",
               zIndex: 1,
+              pointerEvents: "none",
             }}
           />
-          {/* 下部グラデーション */}
           <div
             style={{
               position: "absolute",
@@ -1345,69 +1332,51 @@ export const Roller_SlotReveal: React.FC<{
               height: 20,
               background: "linear-gradient(transparent, #0a0a0a)",
               zIndex: 1,
+              pointerEvents: "none",
             }}
           />
 
-          {/* 現在のワード */}
+          {/* ワードコンテナ */}
           <div
             style={{
-              fontFamily: font,
-              fontSize: 64,
-              fontWeight: 700,
-              color: displayIndex === words.length - 1 ? "#6366f1" : "#ffffff",
-              height: wordHeight,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              transform: `translateY(${offset}px) scale(${finalScale})`,
-              textShadow:
-                glowIntensity > 0
-                  ? `0 0 ${20 * glowIntensity}px rgba(99, 102, 241, ${glowIntensity})`
-                  : "none",
+              transform: `translateY(${-offsetY}px)`,
             }}
           >
-            {words[displayIndex]}
-          </div>
-
-          {/* 次のワード（上から見える） */}
-          {displayIndex < words.length - 1 && (
+            {/* 現在のワード */}
             <div
               style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                right: 0,
                 fontFamily: font,
-                fontSize: 64,
-                fontWeight: 700,
-                color: "#ffffff",
+                fontSize: displayIndex === finalIndex ? 80 : 64,
+                fontWeight: displayIndex === finalIndex ? 800 : 700,
+                color: displayIndex === finalIndex ? "#6366f1" : "#ffffff",
                 height: wordHeight,
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
-                transform: `translateY(${offset - wordHeight}px)`,
               }}
             >
-              {words[displayIndex + 1]}
+              {words[displayIndex]}
             </div>
-          )}
+
+            {/* 次のワード */}
+            {displayIndex < finalIndex && (
+              <div
+                style={{
+                  fontFamily: font,
+                  fontSize: nextIndex === finalIndex ? 80 : 64,
+                  fontWeight: nextIndex === finalIndex ? 800 : 700,
+                  color: nextIndex === finalIndex ? "#6366f1" : "#ffffff",
+                  height: wordHeight,
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
+                {words[nextIndex]}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* ラベル */}
-      <div
-        style={{
-          position: "absolute",
-          left: 60,
-          bottom: 60,
-          fontFamily: font,
-          fontSize: 12,
-          color: "#444444",
-          letterSpacing: 2,
-        }}
-      >
-        SLOT REVEAL
-      </div>
     </AbsoluteFill>
   );
 };
