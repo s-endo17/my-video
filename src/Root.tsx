@@ -31,6 +31,8 @@ import {
   LIST_SHOWCASE_DURATION,
   ThemeShowcase,
   THEME_SHOWCASE_DURATION,
+  RollerShowcase,
+  ROLLER_SHOWCASE_DURATION,
   // 全シーン
   ProShowcaseAll,
   PRO_SHOWCASE_DURATION,
@@ -191,7 +193,17 @@ export const RemotionRoot: React.FC = () => {
         height={720}
       />
 
-      {/* 全152シーン */}
+      {/* テキストローラー (12シーン) */}
+      <Composition
+        id="Pro-Roller"
+        component={RollerShowcase}
+        durationInFrames={ROLLER_SHOWCASE_DURATION}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      {/* 全164シーン */}
       <Composition
         id="Pro-All"
         component={ProShowcaseAll}

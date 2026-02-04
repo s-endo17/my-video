@@ -1640,3 +1640,2010 @@ export const Theme_Boho: React.FC<{
     </AbsoluteFill>
   );
 };
+
+// ===================
+// 17. 3D Glass - 立体的なガラス効果
+// ===================
+export const Theme_3DGlass: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const floatY = Math.sin((frame - startDelay) * 0.05) * 10;
+
+  const glassProgress = spring({
+    frame: frame - startDelay,
+    fps,
+    config: { damping: 20, stiffness: 100 },
+  });
+
+  const rotateX = 15 + Math.sin((frame - startDelay) * 0.03) * 5;
+  const rotateY = -20 + Math.cos((frame - startDelay) * 0.02) * 8;
+
+  return (
+    <AbsoluteFill
+      style={{
+        background: "linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)",
+      }}
+    >
+      {/* 背景のぼかしオーブ */}
+      <div
+        style={{
+          position: "absolute",
+          left: "20%",
+          top: "30%",
+          width: 400,
+          height: 400,
+          borderRadius: "50%",
+          background: "rgba(255, 255, 255, 0.2)",
+          filter: "blur(80px)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          right: "10%",
+          bottom: "20%",
+          width: 300,
+          height: 300,
+          borderRadius: "50%",
+          background: "rgba(255, 100, 200, 0.3)",
+          filter: "blur(60px)",
+        }}
+      />
+
+      {/* 3Dガラスカード */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: `
+            translate(-50%, -50%)
+            translateY(${floatY}px)
+            perspective(1000px)
+            rotateX(${rotateX}deg)
+            rotateY(${rotateY}deg)
+            scale(${glassProgress})
+          `,
+          transformStyle: "preserve-3d",
+        }}
+      >
+        {/* ガラスパネル */}
+        <div
+          style={{
+            width: 400,
+            height: 280,
+            background: "rgba(255, 255, 255, 0.15)",
+            backdropFilter: "blur(20px)",
+            WebkitBackdropFilter: "blur(20px)",
+            borderRadius: 24,
+            border: "1px solid rgba(255, 255, 255, 0.3)",
+            boxShadow: `
+              0 8px 32px rgba(0, 0, 0, 0.2),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4),
+              inset 0 -1px 0 rgba(0, 0, 0, 0.1)
+            `,
+            padding: 40,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+          }}
+        >
+          {/* 光沢ハイライト */}
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              height: "50%",
+              background: "linear-gradient(180deg, rgba(255,255,255,0.2) 0%, transparent 100%)",
+              borderRadius: "24px 24px 0 0",
+              pointerEvents: "none",
+            }}
+          />
+
+          <div
+            style={{
+              fontFamily: font,
+              fontSize: 14,
+              color: "rgba(255, 255, 255, 0.7)",
+              letterSpacing: 3,
+              marginBottom: 15,
+            }}
+          >
+            PREMIUM
+          </div>
+          <div
+            style={{
+              fontFamily: font,
+              fontSize: 48,
+              fontWeight: 700,
+              color: "#ffffff",
+              lineHeight: 1.1,
+              textShadow: "0 2px 10px rgba(0,0,0,0.2)",
+            }}
+          >
+            Glass
+            <br />
+            Morphism
+          </div>
+        </div>
+
+        {/* 浮いている小さなガラス球 */}
+        <div
+          style={{
+            position: "absolute",
+            top: -60,
+            right: -40,
+            width: 80,
+            height: 80,
+            borderRadius: "50%",
+            background: "rgba(255, 255, 255, 0.2)",
+            backdropFilter: "blur(10px)",
+            border: "1px solid rgba(255, 255, 255, 0.3)",
+            transform: `translateZ(50px) translateY(${floatY * 1.5}px)`,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            bottom: -30,
+            left: -50,
+            width: 50,
+            height: 50,
+            borderRadius: "50%",
+            background: "rgba(255, 255, 255, 0.15)",
+            backdropFilter: "blur(8px)",
+            border: "1px solid rgba(255, 255, 255, 0.2)",
+            transform: `translateZ(30px) translateY(${floatY * -1.2}px)`,
+          }}
+        />
+      </div>
+
+      {/* ラベル */}
+      <div
+        style={{
+          position: "absolute",
+          left: 60,
+          bottom: 60,
+          fontFamily: font,
+          fontSize: 12,
+          color: "rgba(255, 255, 255, 0.6)",
+          letterSpacing: 2,
+          opacity: glassProgress,
+        }}
+      >
+        3D GLASS EFFECT
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 18. Vaporwave - 蒸気波/レトロフューチャー
+// ===================
+export const Theme_Vaporwave: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+
+  const textOpacity = lerp(frame, [startDelay + 10, startDelay + 30], [0, 1]);
+  const gridScroll = (frame - startDelay) * 2;
+
+  return (
+    <AbsoluteFill
+      style={{
+        background: "linear-gradient(180deg, #0f0c29 0%, #302b63 50%, #24243e 100%)",
+      }}
+    >
+      {/* 太陽 */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "35%",
+          transform: "translateX(-50%)",
+          width: 300,
+          height: 150,
+          borderRadius: "150px 150px 0 0",
+          background: "linear-gradient(180deg, #ff6b6b 0%, #feca57 50%, #ff9ff3 100%)",
+          opacity: lerp(frame, [startDelay, startDelay + 30], [0, 1]),
+          clipPath: `inset(0 0 ${lerp(frame, [startDelay, startDelay + 40], [100, 0])}% 0)`,
+        }}
+      />
+
+      {/* 水平線 */}
+      {[0, 1, 2, 3, 4, 5, 6].map((lineIndex) => (
+        <div
+          key={`vapor-sun-line-${lineIndex}`}
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: `${35 + lineIndex * 2}%`,
+            transform: "translateX(-50%)",
+            width: 300,
+            height: 4,
+            background: "#0f0c29",
+            opacity: 0.8,
+          }}
+        />
+      ))}
+
+      {/* グリッド床 */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: "40%",
+          background: `
+            linear-gradient(90deg, #ff00ff33 1px, transparent 1px),
+            linear-gradient(0deg, #00ffff33 1px, transparent 1px)
+          `,
+          backgroundSize: "60px 30px",
+          transform: `perspective(500px) rotateX(60deg) translateY(${gridScroll % 30}px)`,
+          transformOrigin: "bottom",
+        }}
+      />
+
+      {/* テキスト */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "15%",
+          transform: "translateX(-50%)",
+          textAlign: "center",
+          opacity: textOpacity,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 72,
+            fontWeight: 700,
+            background: "linear-gradient(90deg, #ff00ff, #00ffff, #ff00ff)",
+            backgroundClip: "text",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            textShadow: "0 0 40px rgba(255, 0, 255, 0.5)",
+          }}
+        >
+          AESTHETIC
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 18,
+            color: "#00ffff",
+            letterSpacing: 10,
+            marginTop: 10,
+          }}
+        >
+          ア エ ス テ テ ィ ッ ク
+        </div>
+      </div>
+
+      {/* スキャンライン */}
+      <AbsoluteFill
+        style={{
+          background: `repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.1) 2px,
+            rgba(0, 0, 0, 0.1) 4px
+          )`,
+          pointerEvents: "none",
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 19. Art Deco - アールデコ
+// ===================
+export const Theme_ArtDeco: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+
+  const goldOpacity = lerp(frame, [startDelay, startDelay + 30], [0, 1]);
+  const fanScale = lerp(frame, [startDelay + 10, startDelay + 40], [0, 1], EASE.out);
+
+  return (
+    <AbsoluteFill style={{ background: "#1a1a2e" }}>
+      {/* 放射状パターン */}
+      <svg
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: `translate(-50%, -50%) scale(${fanScale})`,
+        }}
+        width="600"
+        height="600"
+        viewBox="0 0 600 600"
+        fill="none"
+        aria-hidden="true"
+      >
+        {[0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165].map((angle) => (
+          <path
+            key={`deco-fan-${angle}`}
+            d="M300 300 L300 50 L350 100 Z"
+            fill="#d4af37"
+            fillOpacity="0.3"
+            transform={`rotate(${angle} 300 300)`}
+          />
+        ))}
+        {/* 中心円 */}
+        <circle cx="300" cy="300" r="80" stroke="#d4af37" strokeWidth="2" fill="none" />
+        <circle cx="300" cy="300" r="60" stroke="#d4af37" strokeWidth="1" fill="none" />
+        <circle cx="300" cy="300" r="100" stroke="#d4af37" strokeWidth="3" fill="none" />
+      </svg>
+
+      {/* コーナー装飾 */}
+      <svg
+        style={{
+          position: "absolute",
+          left: 40,
+          top: 40,
+          opacity: goldOpacity,
+        }}
+        width="100"
+        height="100"
+        viewBox="0 0 100 100"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M0 0 L100 0 L100 20 L20 20 L20 100 L0 100 Z" fill="#d4af37" />
+        <path d="M30 30 L60 30 L60 35 L35 35 L35 60 L30 60 Z" fill="#d4af37" />
+      </svg>
+      <svg
+        style={{
+          position: "absolute",
+          right: 40,
+          bottom: 40,
+          transform: "rotate(180deg)",
+          opacity: goldOpacity,
+        }}
+        width="100"
+        height="100"
+        viewBox="0 0 100 100"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M0 0 L100 0 L100 20 L20 20 L20 100 L0 100 Z" fill="#d4af37" />
+        <path d="M30 30 L60 30 L60 35 L35 35 L35 60 L30 60 Z" fill="#d4af37" />
+      </svg>
+
+      {/* テキスト */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          textAlign: "center",
+          opacity: goldOpacity,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 16,
+            color: "#d4af37",
+            letterSpacing: 8,
+            marginBottom: 15,
+          }}
+        >
+          THE ROARING
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 80,
+            fontWeight: 100,
+            color: "#ffffff",
+            letterSpacing: 20,
+          }}
+        >
+          1920
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 14,
+            color: "#d4af37",
+            letterSpacing: 6,
+            marginTop: 15,
+          }}
+        >
+          ART DECO STYLE
+        </div>
+      </div>
+
+      {/* 縦線装飾 */}
+      {[-150, -75, 75, 150].map((offset) => (
+        <div
+          key={`deco-line-${offset}`}
+          style={{
+            position: "absolute",
+            left: `calc(50% + ${offset}px)`,
+            top: 0,
+            width: 1,
+            height: lerp(frame, [startDelay + 20, startDelay + 50], [0, 100]) + "%",
+            background: "linear-gradient(180deg, #d4af37, transparent)",
+          }}
+        />
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 20. Memphis - メンフィスデザイン
+// ===================
+export const Theme_Memphis: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const bounceProgress = spring({
+    frame: frame - startDelay,
+    fps,
+    config: { damping: 8, stiffness: 150 },
+  });
+
+  const shapes = [
+    { type: "circle", x: 100, y: 150, size: 80, color: "#ff6b6b", delay: 0 },
+    { type: "triangle", x: 200, y: 400, size: 100, color: "#4ecdc4", delay: 5 },
+    { type: "zigzag", x: 900, y: 200, size: 120, color: "#ffe66d", delay: 10 },
+    { type: "circle", x: 1000, y: 500, size: 60, color: "#ff6b6b", delay: 15 },
+    { type: "squiggle", x: 150, y: 550, size: 80, color: "#95e1d3", delay: 8 },
+  ];
+
+  return (
+    <AbsoluteFill style={{ background: "#ffeaa7" }}>
+      {/* ドットパターン背景 */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: `radial-gradient(#1a1a1a 2px, transparent 2px)`,
+          backgroundSize: "30px 30px",
+          opacity: 0.1,
+        }}
+      />
+
+      {/* シェイプ */}
+      {shapes.map((shape, i) => {
+        const shapeProgress = spring({
+          frame: frame - startDelay - shape.delay,
+          fps,
+          config: { damping: 10, stiffness: 200 },
+        });
+
+        return (
+          <div
+            key={`memphis-${shape.type}-${shape.x}-${shape.y}`}
+            style={{
+              position: "absolute",
+              left: shape.x,
+              top: shape.y,
+              transform: `scale(${shapeProgress}) rotate(${(frame - startDelay) * (i % 2 === 0 ? 1 : -1)}deg)`,
+            }}
+          >
+            {shape.type === "circle" && (
+              <div
+                style={{
+                  width: shape.size,
+                  height: shape.size,
+                  borderRadius: "50%",
+                  background: shape.color,
+                  border: "4px solid #1a1a1a",
+                }}
+              />
+            )}
+            {shape.type === "triangle" && (
+              <div
+                style={{
+                  width: 0,
+                  height: 0,
+                  borderLeft: `${shape.size / 2}px solid transparent`,
+                  borderRight: `${shape.size / 2}px solid transparent`,
+                  borderBottom: `${shape.size}px solid ${shape.color}`,
+                }}
+              />
+            )}
+            {shape.type === "zigzag" && (
+              <svg width={shape.size} height={shape.size / 2} aria-hidden="true">
+                <path
+                  d={`M0 ${shape.size / 4} L${shape.size / 4} 0 L${shape.size / 2} ${shape.size / 4} L${shape.size * 0.75} 0 L${shape.size} ${shape.size / 4}`}
+                  stroke={shape.color}
+                  strokeWidth="8"
+                  fill="none"
+                />
+              </svg>
+            )}
+            {shape.type === "squiggle" && (
+              <svg width={shape.size} height={shape.size / 2} aria-hidden="true">
+                <path
+                  d={`M0 ${shape.size / 4} Q${shape.size / 4} 0 ${shape.size / 2} ${shape.size / 4} Q${shape.size * 0.75} ${shape.size / 2} ${shape.size} ${shape.size / 4}`}
+                  stroke={shape.color}
+                  strokeWidth="6"
+                  fill="none"
+                />
+              </svg>
+            )}
+          </div>
+        );
+      })}
+
+      {/* テキスト */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: `translate(-50%, -50%) scale(${bounceProgress})`,
+          textAlign: "center",
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 100,
+            fontWeight: 900,
+            color: "#1a1a1a",
+            textShadow: "6px 6px 0 #ff6b6b, 12px 12px 0 #4ecdc4",
+          }}
+        >
+          MEMPHIS
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 20,
+            fontWeight: 700,
+            color: "#1a1a1a",
+            letterSpacing: 15,
+            marginTop: 10,
+          }}
+        >
+          DESIGN GROUP
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 21. Swiss/International - スイスデザイン
+// ===================
+export const Theme_Swiss: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+
+  const textProgress = lerp(frame, [startDelay + 10, startDelay + 40], [0, 1], EASE.out);
+  const gridProgress = lerp(frame, [startDelay, startDelay + 30], [0, 1]);
+
+  return (
+    <AbsoluteFill style={{ background: "#ffffff" }}>
+      {/* グリッドライン */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: `
+            linear-gradient(#e0e0e0 1px, transparent 1px),
+            linear-gradient(90deg, #e0e0e0 1px, transparent 1px)
+          `,
+          backgroundSize: "80px 80px",
+          opacity: gridProgress * 0.5,
+        }}
+      />
+
+      {/* 赤いアクセントブロック */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: lerp(frame, [startDelay, startDelay + 25], [0, 320]),
+          height: 160,
+          background: "#ff0000",
+        }}
+      />
+
+      {/* メインテキスト */}
+      <div
+        style={{
+          position: "absolute",
+          left: 80,
+          top: 200,
+          opacity: textProgress,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 120,
+            fontWeight: 800,
+            color: "#1a1a1a",
+            lineHeight: 0.9,
+            letterSpacing: -5,
+          }}
+        >
+          GRID
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 120,
+            fontWeight: 200,
+            color: "#1a1a1a",
+            lineHeight: 0.9,
+            letterSpacing: -5,
+          }}
+        >
+          SYSTEM
+        </div>
+      </div>
+
+      {/* サイドテキスト */}
+      <div
+        style={{
+          position: "absolute",
+          right: 80,
+          top: 200,
+          textAlign: "right",
+          opacity: textProgress,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 14,
+            color: "#666666",
+            lineHeight: 2,
+          }}
+        >
+          HELVETICA
+          <br />
+          NEUE
+          <br />
+          TYPOGRAPHY
+        </div>
+      </div>
+
+      {/* 番号 */}
+      <div
+        style={{
+          position: "absolute",
+          right: 80,
+          bottom: 80,
+          fontFamily: font,
+          fontSize: 200,
+          fontWeight: 100,
+          color: "#f0f0f0",
+        }}
+      >
+        21
+      </div>
+
+      {/* 下部テキスト */}
+      <div
+        style={{
+          position: "absolute",
+          left: 80,
+          bottom: 80,
+          fontFamily: font,
+          fontSize: 12,
+          color: "#999999",
+          letterSpacing: 2,
+          opacity: textProgress,
+        }}
+      >
+        INTERNATIONAL TYPOGRAPHIC STYLE — SINCE 1950
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 22. Neon - ネオン
+// ===================
+export const Theme_Neon: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+
+  const flicker = Math.sin((frame - startDelay) * 0.5) > 0.95 ? 0.7 : 1;
+  const glowPulse = 0.8 + Math.sin((frame - startDelay) * 0.1) * 0.2;
+  const textOpacity = lerp(frame, [startDelay + 10, startDelay + 30], [0, 1]);
+
+  return (
+    <AbsoluteFill style={{ background: "#0a0a0a" }}>
+      {/* レンガ壁テクスチャ */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: `
+            linear-gradient(90deg, #1a1a1a 1px, transparent 1px),
+            linear-gradient(0deg, #1a1a1a 1px, transparent 1px)
+          `,
+          backgroundSize: "60px 25px",
+          opacity: 0.3,
+        }}
+      />
+
+      {/* ネオンテキスト */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          textAlign: "center",
+          opacity: textOpacity * flicker,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 100,
+            fontWeight: 700,
+            color: "#ff00ff",
+            textShadow: `
+              0 0 10px #ff00ff,
+              0 0 20px #ff00ff,
+              0 0 40px #ff00ff,
+              0 0 80px #ff00ff
+            `,
+            filter: `brightness(${glowPulse})`,
+          }}
+        >
+          NEON
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 40,
+            fontWeight: 300,
+            color: "#00ffff",
+            textShadow: `
+              0 0 10px #00ffff,
+              0 0 20px #00ffff,
+              0 0 40px #00ffff
+            `,
+            marginTop: 20,
+            filter: `brightness(${glowPulse})`,
+          }}
+        >
+          LIGHTS
+        </div>
+      </div>
+
+      {/* 装飾ネオン */}
+      <div
+        style={{
+          position: "absolute",
+          left: 100,
+          top: 100,
+          width: 150,
+          height: 150,
+          border: "3px solid #ff6b6b",
+          borderRadius: "50%",
+          boxShadow: `
+            0 0 10px #ff6b6b,
+            0 0 20px #ff6b6b,
+            inset 0 0 10px #ff6b6b
+          `,
+          opacity: textOpacity * flicker,
+        }}
+      />
+
+      <div
+        style={{
+          position: "absolute",
+          right: 100,
+          bottom: 100,
+          width: 200,
+          height: 3,
+          background: "#ffe66d",
+          boxShadow: `
+            0 0 10px #ffe66d,
+            0 0 20px #ffe66d
+          `,
+          opacity: textOpacity,
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 23. Holographic - ホログラフィック
+// ===================
+export const Theme_Holographic: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+
+  const shimmer = (frame - startDelay) * 3;
+  const textOpacity = lerp(frame, [startDelay + 10, startDelay + 30], [0, 1]);
+
+  return (
+    <AbsoluteFill style={{ background: "#1a1a2e" }}>
+      {/* ホログラフィック背景 */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: `
+            linear-gradient(
+              ${shimmer}deg,
+              rgba(255, 0, 128, 0.3) 0%,
+              rgba(0, 255, 255, 0.3) 25%,
+              rgba(255, 255, 0, 0.3) 50%,
+              rgba(128, 0, 255, 0.3) 75%,
+              rgba(255, 0, 128, 0.3) 100%
+            )
+          `,
+          opacity: 0.5,
+        }}
+      />
+
+      {/* プリズムカード */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          width: 450,
+          height: 300,
+          borderRadius: 20,
+          background: `
+            linear-gradient(
+              ${shimmer + 45}deg,
+              rgba(255, 100, 200, 0.4) 0%,
+              rgba(100, 200, 255, 0.4) 33%,
+              rgba(200, 255, 100, 0.4) 66%,
+              rgba(255, 100, 200, 0.4) 100%
+            )
+          `,
+          backdropFilter: "blur(10px)",
+          border: "1px solid rgba(255, 255, 255, 0.3)",
+          boxShadow: "0 20px 60px rgba(0, 0, 0, 0.3)",
+          padding: 40,
+          opacity: textOpacity,
+        }}
+      >
+        {/* 虹色ライン */}
+        <div
+          style={{
+            position: "absolute",
+            top: 20,
+            left: 20,
+            right: 20,
+            height: 3,
+            background: `linear-gradient(90deg, #ff0080, #00ffff, #ffff00, #ff0080)`,
+            backgroundSize: "200% 100%",
+            backgroundPosition: `${shimmer}% 0`,
+            borderRadius: 2,
+          }}
+        />
+
+        <div
+          style={{
+            marginTop: 40,
+            fontFamily: font,
+            fontSize: 14,
+            color: "rgba(255, 255, 255, 0.7)",
+            letterSpacing: 3,
+          }}
+        >
+          IRIDESCENT
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 56,
+            fontWeight: 700,
+            background: `linear-gradient(${shimmer}deg, #ff0080, #00ffff, #ffff00)`,
+            backgroundClip: "text",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            marginTop: 10,
+          }}
+        >
+          HOLOGRAM
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 24. Paper Cut - ペーパーカット
+// ===================
+export const Theme_PaperCut: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const layers = [
+    { color: "#ff6b6b", offset: 60, z: 40 },
+    { color: "#4ecdc4", offset: 120, z: 30 },
+    { color: "#ffe66d", offset: 180, z: 20 },
+    { color: "#95e1d3", offset: 240, z: 10 },
+  ];
+
+  return (
+    <AbsoluteFill style={{ background: "#fafafa" }}>
+      {/* ペーパーレイヤー */}
+      {layers.map((layer) => {
+        const layerProgress = spring({
+          frame: frame - startDelay - (layer.z / 10) * 3,
+          fps,
+          config: { damping: 15, stiffness: 100 },
+        });
+
+        return (
+          <div
+            key={`paper-${layer.color}`}
+            style={{
+              position: "absolute",
+              left: layer.offset,
+              top: 100 + layer.z * 2,
+              width: 400,
+              height: 500,
+              background: layer.color,
+              borderRadius: 8,
+              boxShadow: `
+                ${layer.z / 4}px ${layer.z / 2}px ${layer.z}px rgba(0,0,0,0.15)
+              `,
+              transform: `
+                translateY(${(1 - layerProgress) * 100}px)
+                rotate(${-5 + layer.z / 10}deg)
+              `,
+              opacity: layerProgress,
+            }}
+          />
+        );
+      })}
+
+      {/* メインカード */}
+      <div
+        style={{
+          position: "absolute",
+          right: 100,
+          top: 150,
+          width: 450,
+          height: 420,
+          background: "#ffffff",
+          borderRadius: 8,
+          boxShadow: "8px 16px 32px rgba(0,0,0,0.15)",
+          padding: 50,
+          transform: `translateY(${lerp(frame, [startDelay, startDelay + 30], [50, 0])}px)`,
+          opacity: lerp(frame, [startDelay + 10, startDelay + 30], [0, 1]),
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 14,
+            color: "#888888",
+            letterSpacing: 3,
+            marginBottom: 20,
+          }}
+        >
+          LAYERED DESIGN
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 64,
+            fontWeight: 800,
+            color: "#1a1a1a",
+            lineHeight: 1.1,
+          }}
+        >
+          Paper
+          <br />
+          Cut
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 16,
+            color: "#666666",
+            marginTop: 30,
+            lineHeight: 1.6,
+          }}
+        >
+          Depth through layers
+          <br />
+          and shadow effects
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 25. Cosmic/Space - 宇宙
+// ===================
+export const Theme_Cosmic: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+
+  const textOpacity = lerp(frame, [startDelay + 20, startDelay + 40], [0, 1]);
+
+  // 星を生成
+  const stars = Array.from({ length: 100 }, (_, i) => ({
+    x: random(`star-x-${i}`) * 100,
+    y: random(`star-y-${i}`) * 100,
+    size: 1 + random(`star-s-${i}`) * 2,
+    twinkle: random(`star-t-${i}`) * Math.PI * 2,
+  }));
+
+  return (
+    <AbsoluteFill style={{ background: "#0a0a1a" }}>
+      {/* 星空 */}
+      {stars.map((star, i) => {
+        const twinkle = Math.sin((frame - startDelay) * 0.1 + star.twinkle) * 0.5 + 0.5;
+        return (
+          <div
+            key={`cosmic-star-${i}-${star.x.toFixed(2)}`}
+            style={{
+              position: "absolute",
+              left: `${star.x}%`,
+              top: `${star.y}%`,
+              width: star.size,
+              height: star.size,
+              borderRadius: "50%",
+              background: "#ffffff",
+              opacity: twinkle * lerp(frame, [startDelay, startDelay + 30], [0, 1]),
+            }}
+          />
+        );
+      })}
+
+      {/* 惑星 */}
+      <div
+        style={{
+          position: "absolute",
+          right: 150,
+          top: 150,
+          width: 200,
+          height: 200,
+          borderRadius: "50%",
+          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          boxShadow: `
+            inset -30px -30px 60px rgba(0,0,0,0.5),
+            0 0 60px rgba(102, 126, 234, 0.5)
+          `,
+          opacity: lerp(frame, [startDelay + 10, startDelay + 30], [0, 1]),
+        }}
+      />
+
+      {/* リング */}
+      <div
+        style={{
+          position: "absolute",
+          right: 80,
+          top: 220,
+          width: 340,
+          height: 60,
+          border: "2px solid rgba(255, 255, 255, 0.3)",
+          borderRadius: "50%",
+          transform: "rotateX(70deg)",
+          opacity: lerp(frame, [startDelay + 15, startDelay + 35], [0, 1]),
+        }}
+      />
+
+      {/* テキスト */}
+      <div
+        style={{
+          position: "absolute",
+          left: 100,
+          top: "50%",
+          transform: "translateY(-50%)",
+          opacity: textOpacity,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 14,
+            color: "#667eea",
+            letterSpacing: 4,
+            marginBottom: 15,
+          }}
+        >
+          EXPLORE THE
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 80,
+            fontWeight: 200,
+            color: "#ffffff",
+            lineHeight: 1,
+          }}
+        >
+          COSMOS
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 18,
+            color: "#888888",
+            marginTop: 20,
+          }}
+        >
+          Beyond infinity
+        </div>
+      </div>
+
+      {/* 流れ星 */}
+      <div
+        style={{
+          position: "absolute",
+          left: `${50 + (frame - startDelay) * 2}%`,
+          top: `${20 - (frame - startDelay) * 0.5}%`,
+          width: 100,
+          height: 2,
+          background: "linear-gradient(90deg, #ffffff, transparent)",
+          transform: "rotate(-30deg)",
+          opacity: Math.sin((frame - startDelay) * 0.1) > 0.8 ? 1 : 0,
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 26. Industrial - 工業的
+// ===================
+export const Theme_Industrial: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+
+  const gearRotation = (frame - startDelay) * 0.5;
+  const textOpacity = lerp(frame, [startDelay + 15, startDelay + 35], [0, 1]);
+
+  return (
+    <AbsoluteFill style={{ background: "#2d2d2d" }}>
+      {/* 金属テクスチャ */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: `
+            repeating-linear-gradient(
+              90deg,
+              transparent,
+              transparent 4px,
+              rgba(255,255,255,0.02) 4px,
+              rgba(255,255,255,0.02) 5px
+            )
+          `,
+        }}
+      />
+
+      {/* ギア */}
+      <svg
+        style={{
+          position: "absolute",
+          right: 100,
+          top: 100,
+          transform: `rotate(${gearRotation}deg)`,
+          opacity: lerp(frame, [startDelay, startDelay + 20], [0, 0.3]),
+        }}
+        width="300"
+        height="300"
+        viewBox="0 0 100 100"
+        aria-hidden="true"
+      >
+        <path
+          d="M50 10 L55 25 L65 20 L60 35 L75 35 L65 45 L80 50 L65 55 L75 65 L60 65 L65 80 L55 75 L50 90 L45 75 L35 80 L40 65 L25 65 L35 55 L20 50 L35 45 L25 35 L40 35 L35 20 L45 25 Z"
+          fill="#ff6600"
+        />
+        <circle cx="50" cy="50" r="15" fill="#2d2d2d" />
+      </svg>
+
+      <svg
+        style={{
+          position: "absolute",
+          right: 300,
+          top: 250,
+          transform: `rotate(${-gearRotation * 0.8}deg)`,
+          opacity: lerp(frame, [startDelay + 5, startDelay + 25], [0, 0.2]),
+        }}
+        width="200"
+        height="200"
+        viewBox="0 0 100 100"
+        aria-hidden="true"
+      >
+        <path
+          d="M50 10 L55 25 L65 20 L60 35 L75 35 L65 45 L80 50 L65 55 L75 65 L60 65 L65 80 L55 75 L50 90 L45 75 L35 80 L40 65 L25 65 L35 55 L20 50 L35 45 L25 35 L40 35 L35 20 L45 25 Z"
+          fill="#666666"
+        />
+        <circle cx="50" cy="50" r="15" fill="#2d2d2d" />
+      </svg>
+
+      {/* 警告ストライプ */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          bottom: 0,
+          width: "100%",
+          height: 20,
+          background: `repeating-linear-gradient(
+            45deg,
+            #ff6600,
+            #ff6600 20px,
+            #1a1a1a 20px,
+            #1a1a1a 40px
+          )`,
+          opacity: lerp(frame, [startDelay + 20, startDelay + 40], [0, 1]),
+        }}
+      />
+
+      {/* テキスト */}
+      <div
+        style={{
+          position: "absolute",
+          left: 100,
+          top: "50%",
+          transform: "translateY(-50%)",
+          opacity: textOpacity,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 14,
+            color: "#ff6600",
+            letterSpacing: 4,
+            marginBottom: 15,
+          }}
+        >
+          HEAVY DUTY
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 80,
+            fontWeight: 900,
+            color: "#ffffff",
+            lineHeight: 1,
+            textTransform: "uppercase",
+          }}
+        >
+          INDUSTRIAL
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 16,
+            color: "#888888",
+            marginTop: 20,
+            letterSpacing: 2,
+          }}
+        >
+          BUILT TO LAST — SINCE 1892
+        </div>
+      </div>
+
+      {/* ボルト装飾 */}
+      {[
+        { x: 40, y: 40 },
+        { x: 1200, y: 40 },
+        { x: 40, y: 640 },
+        { x: 1200, y: 640 },
+      ].map((pos) => (
+        <div
+          key={`bolt-${pos.x}-${pos.y}`}
+          style={{
+            position: "absolute",
+            left: pos.x,
+            top: pos.y,
+            width: 20,
+            height: 20,
+            borderRadius: "50%",
+            background: "#444444",
+            border: "2px solid #555555",
+            boxShadow: "inset 0 2px 4px rgba(0,0,0,0.5)",
+            opacity: textOpacity,
+          }}
+        />
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 27. Watercolor - 水彩
+// ===================
+export const Theme_Watercolor: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+
+  const textOpacity = lerp(frame, [startDelay + 20, startDelay + 40], [0, 1]);
+
+  const blobs = [
+    { x: 200, y: 150, size: 300, color: "rgba(100, 200, 255, 0.4)", delay: 0 },
+    { x: 400, y: 300, size: 250, color: "rgba(255, 150, 200, 0.4)", delay: 10 },
+    { x: 600, y: 200, size: 200, color: "rgba(200, 255, 150, 0.4)", delay: 5 },
+    { x: 900, y: 400, size: 280, color: "rgba(255, 200, 100, 0.3)", delay: 15 },
+  ];
+
+  return (
+    <AbsoluteFill style={{ background: "#fefefe" }}>
+      {/* 紙テクスチャ */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+          opacity: 0.03,
+        }}
+      />
+
+      {/* 水彩ブロブ */}
+      {blobs.map((blob) => {
+        const blobOpacity = lerp(
+          frame,
+          [startDelay + blob.delay, startDelay + blob.delay + 30],
+          [0, 1]
+        );
+        const spread = lerp(
+          frame,
+          [startDelay + blob.delay, startDelay + blob.delay + 40],
+          [0.5, 1]
+        );
+
+        return (
+          <div
+            key={`watercolor-${blob.x}-${blob.y}`}
+            style={{
+              position: "absolute",
+              left: blob.x,
+              top: blob.y,
+              width: blob.size * spread,
+              height: blob.size * spread,
+              borderRadius: "60% 40% 50% 70% / 50% 60% 40% 50%",
+              background: blob.color,
+              filter: "blur(30px)",
+              opacity: blobOpacity,
+            }}
+          />
+        );
+      })}
+
+      {/* テキスト */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          textAlign: "center",
+          opacity: textOpacity,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 18,
+            color: "#999999",
+            letterSpacing: 6,
+            marginBottom: 15,
+          }}
+        >
+          HAND PAINTED
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 72,
+            fontWeight: 200,
+            color: "#333333",
+            fontStyle: "italic",
+          }}
+        >
+          Watercolor
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 14,
+            color: "#888888",
+            marginTop: 20,
+          }}
+        >
+          Organic textures & soft edges
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 28. Duotone - デュオトーン
+// ===================
+export const Theme_Duotone: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+
+  const splitProgress = lerp(frame, [startDelay, startDelay + 30], [50, 0], EASE.out);
+  const textOpacity = lerp(frame, [startDelay + 20, startDelay + 40], [0, 1]);
+
+  return (
+    <AbsoluteFill style={{ background: "#1a1a1a" }}>
+      {/* 左半分（シアン） */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: "50%",
+          height: "100%",
+          background: "#00d9ff",
+          clipPath: `polygon(0 0, ${100 - splitProgress}% 0, ${100 - splitProgress}% 100%, 0 100%)`,
+        }}
+      />
+
+      {/* 右半分（マゼンタ） */}
+      <div
+        style={{
+          position: "absolute",
+          right: 0,
+          top: 0,
+          width: "50%",
+          height: "100%",
+          background: "#ff0080",
+          clipPath: `polygon(${splitProgress}% 0, 100% 0, 100% 100%, ${splitProgress}% 100%)`,
+        }}
+      />
+
+      {/* オーバーレイ（中央にブレンド） */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: 0,
+          width: 100,
+          height: "100%",
+          transform: "translateX(-50%)",
+          background: "linear-gradient(90deg, #00d9ff, #ff0080)",
+          mixBlendMode: "multiply",
+          opacity: 0.5,
+        }}
+      />
+
+      {/* テキスト */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          textAlign: "center",
+          opacity: textOpacity,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 120,
+            fontWeight: 900,
+            color: "#ffffff",
+            mixBlendMode: "difference",
+          }}
+        >
+          DUO
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 120,
+            fontWeight: 100,
+            color: "#ffffff",
+            mixBlendMode: "difference",
+            marginTop: -30,
+          }}
+        >
+          TONE
+        </div>
+      </div>
+
+      {/* ハーフトーンパターン */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: `radial-gradient(#000000 1px, transparent 1px)`,
+          backgroundSize: "8px 8px",
+          opacity: 0.1,
+          mixBlendMode: "multiply",
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 29. Bauhaus - バウハウス
+// ===================
+export const Theme_Bauhaus: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const circleProgress = spring({
+    frame: frame - startDelay,
+    fps,
+    config: { damping: 15, stiffness: 100 },
+  });
+
+  const rectProgress = spring({
+    frame: frame - startDelay - 10,
+    fps,
+    config: { damping: 15, stiffness: 100 },
+  });
+
+  const triProgress = spring({
+    frame: frame - startDelay - 20,
+    fps,
+    config: { damping: 15, stiffness: 100 },
+  });
+
+  return (
+    <AbsoluteFill style={{ background: "#f5f1e6" }}>
+      {/* 円（赤） */}
+      <div
+        style={{
+          position: "absolute",
+          left: 150,
+          top: 150,
+          width: 250,
+          height: 250,
+          borderRadius: "50%",
+          background: "#e63946",
+          transform: `scale(${circleProgress})`,
+        }}
+      />
+
+      {/* 四角（青） */}
+      <div
+        style={{
+          position: "absolute",
+          right: 200,
+          top: 200,
+          width: 200,
+          height: 200,
+          background: "#1d3557",
+          transform: `scale(${rectProgress}) rotate(${rectProgress * 15}deg)`,
+        }}
+      />
+
+      {/* 三角（黄） */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          bottom: 100,
+          transform: `translateX(-50%) scale(${triProgress})`,
+        }}
+      >
+        <div
+          style={{
+            width: 0,
+            height: 0,
+            borderLeft: "100px solid transparent",
+            borderRight: "100px solid transparent",
+            borderBottom: "180px solid #f4a261",
+          }}
+        />
+      </div>
+
+      {/* テキスト */}
+      <div
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          textAlign: "center",
+          opacity: lerp(frame, [startDelay + 30, startDelay + 50], [0, 1]),
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 80,
+            fontWeight: 900,
+            color: "#1a1a1a",
+            letterSpacing: 20,
+          }}
+        >
+          BAUHAUS
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 14,
+            color: "#666666",
+            letterSpacing: 8,
+            marginTop: 20,
+          }}
+        >
+          FORM FOLLOWS FUNCTION
+        </div>
+      </div>
+
+      {/* 線の装飾 */}
+      <div
+        style={{
+          position: "absolute",
+          left: 100,
+          bottom: 80,
+          width: lerp(frame, [startDelay + 40, startDelay + 60], [0, 300]),
+          height: 4,
+          background: "#1a1a1a",
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 30. Organic - オーガニック/流動的
+// ===================
+export const Theme_Organic: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+
+  const morphProgress = (frame - startDelay) * 0.02;
+  const textOpacity = lerp(frame, [startDelay + 20, startDelay + 40], [0, 1]);
+
+  // 流動的な形状の座標を計算
+  const blobRadius1 = `${50 + Math.sin(morphProgress) * 10}% ${50 + Math.cos(morphProgress * 1.5) * 15}% ${50 + Math.sin(morphProgress * 0.8) * 12}% ${50 + Math.cos(morphProgress) * 10}% / ${50 + Math.sin(morphProgress * 1.2) * 10}% ${50 + Math.cos(morphProgress * 0.7) * 12}% ${50 + Math.sin(morphProgress * 1.1) * 15}% ${50 + Math.cos(morphProgress * 0.9) * 10}%`;
+
+  return (
+    <AbsoluteFill style={{ background: "#faf8f5" }}>
+      {/* 流動的な背景ブロブ */}
+      <div
+        style={{
+          position: "absolute",
+          left: "60%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          width: 500,
+          height: 500,
+          borderRadius: blobRadius1,
+          background: "linear-gradient(135deg, #a8e6cf 0%, #88d8b0 100%)",
+          opacity: lerp(frame, [startDelay, startDelay + 30], [0, 0.8]),
+        }}
+      />
+
+      <div
+        style={{
+          position: "absolute",
+          left: "30%",
+          top: "40%",
+          transform: "translate(-50%, -50%)",
+          width: 300,
+          height: 300,
+          borderRadius: `${60 + Math.cos(morphProgress * 1.3) * 10}% ${40 + Math.sin(morphProgress) * 15}% ${50 + Math.cos(morphProgress * 0.9) * 10}% ${50 + Math.sin(morphProgress * 1.1) * 12}% / ${45 + Math.cos(morphProgress * 0.8) * 15}% ${55 + Math.sin(morphProgress * 1.2) * 10}% ${45 + Math.cos(morphProgress) * 12}% ${55 + Math.sin(morphProgress * 0.7) * 10}%`,
+          background: "linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)",
+          opacity: lerp(frame, [startDelay + 10, startDelay + 35], [0, 0.7]),
+        }}
+      />
+
+      {/* テキスト */}
+      <div
+        style={{
+          position: "absolute",
+          left: 100,
+          top: "50%",
+          transform: "translateY(-50%)",
+          opacity: textOpacity,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 14,
+            color: "#999999",
+            letterSpacing: 4,
+            marginBottom: 15,
+          }}
+        >
+          FLUID FORMS
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 64,
+            fontWeight: 300,
+            color: "#333333",
+            lineHeight: 1.1,
+          }}
+        >
+          Organic
+          <br />
+          <span style={{ fontWeight: 600 }}>Shapes</span>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 31. Brutalist Web - ブルータリストウェブ
+// ===================
+export const Theme_BrutalistWeb: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+
+  const textOpacity = lerp(frame, [startDelay + 10, startDelay + 25], [0, 1]);
+
+  return (
+    <AbsoluteFill style={{ background: "#ffffff" }}>
+      {/* 巨大テキスト背景 */}
+      <div
+        style={{
+          position: "absolute",
+          left: -50,
+          top: -50,
+          fontFamily: font,
+          fontSize: 400,
+          fontWeight: 900,
+          color: "#f0f0f0",
+          lineHeight: 0.8,
+          opacity: lerp(frame, [startDelay, startDelay + 20], [0, 1]),
+        }}
+      >
+        RAW
+      </div>
+
+      {/* 境界線ボックス */}
+      <div
+        style={{
+          position: "absolute",
+          left: 80,
+          top: 150,
+          width: 400,
+          padding: 30,
+          border: "4px solid #000000",
+          opacity: textOpacity,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 48,
+            fontWeight: 900,
+            color: "#000000",
+            textTransform: "uppercase",
+          }}
+        >
+          BRUTALIST
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 16,
+            color: "#000000",
+            marginTop: 15,
+            lineHeight: 1.5,
+          }}
+        >
+          Raw, unpolished, and intentionally rough. Breaking conventional web design rules.
+        </div>
+      </div>
+
+      {/* マーキー風テキスト */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          bottom: 150,
+          width: "100%",
+          overflow: "hidden",
+          borderTop: "2px solid #000000",
+          borderBottom: "2px solid #000000",
+          padding: "10px 0",
+          opacity: textOpacity,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            gap: 50,
+            transform: `translateX(-${(frame - startDelay) * 3}px)`,
+            whiteSpace: "nowrap",
+          }}
+        >
+          {["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"].map((id) => (
+            <div
+              key={`marquee-brutalist-${id}`}
+              style={{
+                fontFamily: font,
+                fontSize: 24,
+                fontWeight: 900,
+                color: "#000000",
+              }}
+            >
+              NO DECORATION • ONLY FUNCTION • RAW CODE • ANTI-DESIGN •
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* リンクスタイル */}
+      <div
+        style={{
+          position: "absolute",
+          right: 80,
+          top: 200,
+          opacity: textOpacity,
+        }}
+      >
+        {["ABOUT", "WORK", "CONTACT"].map((link, i) => (
+          <div
+            key={`brutalist-link-${link}`}
+            style={{
+              fontFamily: font,
+              fontSize: 20,
+              fontWeight: 700,
+              color: "#0000ff",
+              textDecoration: "underline",
+              marginBottom: 15,
+              cursor: "pointer",
+              transform: `translateX(${i * 20}px)`,
+            }}
+          >
+            [{link}]
+          </div>
+        ))}
+      </div>
+
+      {/* カウンター */}
+      <div
+        style={{
+          position: "absolute",
+          right: 80,
+          bottom: 80,
+          fontFamily: "monospace",
+          fontSize: 14,
+          color: "#666666",
+          opacity: textOpacity,
+        }}
+      >
+        VISITORS: {Math.floor(12847 + (frame - startDelay) * 3)}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ===================
+// 32. Geometric Abstraction - 幾何学抽象
+// ===================
+export const Theme_GeometricAbstract: React.FC<{
+  startDelay?: number;
+}> = ({ startDelay = 0 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const shapes = [
+    { type: "rect", x: 100, y: 100, w: 200, h: 150, color: "#264653", rotation: 15, delay: 0 },
+    { type: "rect", x: 250, y: 250, w: 180, h: 180, color: "#2a9d8f", rotation: -10, delay: 5 },
+    { type: "circle", x: 500, y: 150, r: 100, color: "#e9c46a", delay: 10 },
+    { type: "rect", x: 700, y: 300, w: 250, h: 100, color: "#f4a261", rotation: 25, delay: 15 },
+    { type: "circle", x: 900, y: 200, r: 80, color: "#e76f51", delay: 8 },
+    { type: "rect", x: 150, y: 450, w: 300, h: 80, color: "#264653", rotation: -5, delay: 12 },
+  ];
+
+  return (
+    <AbsoluteFill style={{ background: "#fafafa" }}>
+      {shapes.map((shape) => {
+        const progress = spring({
+          frame: frame - startDelay - shape.delay,
+          fps,
+          config: { damping: 15, stiffness: 100 },
+        });
+
+        if (shape.type === "rect") {
+          return (
+            <div
+              key={`geo-${shape.x}-${shape.y}-${shape.color}`}
+              style={{
+                position: "absolute",
+                left: shape.x,
+                top: shape.y,
+                width: shape.w,
+                height: shape.h,
+                background: shape.color,
+                transform: `scale(${progress}) rotate(${shape.rotation}deg)`,
+                transformOrigin: "center",
+              }}
+            />
+          );
+        }
+        return (
+          <div
+            key={`geo-circle-${shape.x}-${shape.y}`}
+            style={{
+              position: "absolute",
+              left: shape.x,
+              top: shape.y,
+              width: (shape.r ?? 50) * 2,
+              height: (shape.r ?? 50) * 2,
+              borderRadius: "50%",
+              background: shape.color,
+              transform: `scale(${progress})`,
+            }}
+          />
+        );
+      })}
+
+      {/* テキスト */}
+      <div
+        style={{
+          position: "absolute",
+          right: 80,
+          bottom: 80,
+          textAlign: "right",
+          opacity: lerp(frame, [startDelay + 25, startDelay + 45], [0, 1]),
+        }}
+      >
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 48,
+            fontWeight: 800,
+            color: "#264653",
+          }}
+        >
+          ABSTRACT
+        </div>
+        <div
+          style={{
+            fontFamily: font,
+            fontSize: 14,
+            color: "#888888",
+            letterSpacing: 3,
+            marginTop: 10,
+          }}
+        >
+          GEOMETRIC COMPOSITION
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};

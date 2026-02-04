@@ -217,7 +217,39 @@ import {
   Theme_Monochrome,
   Theme_Neumorphism,
   Theme_Boho,
+  Theme_3DGlass,
+  Theme_Vaporwave,
+  Theme_ArtDeco,
+  Theme_Memphis,
+  Theme_Swiss,
+  Theme_Neon,
+  Theme_Holographic,
+  Theme_PaperCut,
+  Theme_Cosmic,
+  Theme_Industrial,
+  Theme_Watercolor,
+  Theme_Duotone,
+  Theme_Bauhaus,
+  Theme_Organic,
+  Theme_BrutalistWeb,
+  Theme_GeometricAbstract,
 } from "./themeAnimations";
+
+// テキストローラーアニメーション (12)
+import {
+  Roller_SlotMachine,
+  Roller_Flip,
+  Roller_FadeSlide,
+  Roller_Blur,
+  Roller_ScaleBounce,
+  Roller_Glitch,
+  Roller_Wave,
+  Roller_Typewriter,
+  Roller_Liquid,
+  Roller_VerticalList,
+  Roller_Drum,
+  Roller_MaskSlide,
+} from "./textRollerAnimations";
 
 // ===================
 // 定数
@@ -419,6 +451,37 @@ const themeScenes = [
   { id: "theme-monochrome", Component: Theme_Monochrome },
   { id: "theme-neumorphism", Component: Theme_Neumorphism },
   { id: "theme-boho", Component: Theme_Boho },
+  { id: "theme-3dglass", Component: Theme_3DGlass },
+  { id: "theme-vaporwave", Component: Theme_Vaporwave },
+  { id: "theme-artdeco", Component: Theme_ArtDeco },
+  { id: "theme-memphis", Component: Theme_Memphis },
+  { id: "theme-swiss", Component: Theme_Swiss },
+  { id: "theme-neon", Component: Theme_Neon },
+  { id: "theme-holographic", Component: Theme_Holographic },
+  { id: "theme-papercut", Component: Theme_PaperCut },
+  { id: "theme-cosmic", Component: Theme_Cosmic },
+  { id: "theme-industrial", Component: Theme_Industrial },
+  { id: "theme-watercolor", Component: Theme_Watercolor },
+  { id: "theme-duotone", Component: Theme_Duotone },
+  { id: "theme-bauhaus", Component: Theme_Bauhaus },
+  { id: "theme-organic", Component: Theme_Organic },
+  { id: "theme-brutalistweb", Component: Theme_BrutalistWeb },
+  { id: "theme-geometricabstract", Component: Theme_GeometricAbstract },
+];
+
+const rollerScenes = [
+  { id: "roller-slotmachine", Component: Roller_SlotMachine },
+  { id: "roller-flip", Component: Roller_Flip },
+  { id: "roller-fadeslide", Component: Roller_FadeSlide },
+  { id: "roller-blur", Component: Roller_Blur },
+  { id: "roller-scalebounce", Component: Roller_ScaleBounce },
+  { id: "roller-glitch", Component: Roller_Glitch },
+  { id: "roller-wave", Component: Roller_Wave },
+  { id: "roller-typewriter", Component: Roller_Typewriter },
+  { id: "roller-liquid", Component: Roller_Liquid },
+  { id: "roller-verticallist", Component: Roller_VerticalList },
+  { id: "roller-drum", Component: Roller_Drum },
+  { id: "roller-maskslide", Component: Roller_MaskSlide },
 ];
 
 // 全シーン
@@ -437,6 +500,7 @@ const allScenes = [
   ...demoScenes,
   ...listScenes,
   ...themeScenes,
+  ...rollerScenes,
 ];
 
 // ===================
@@ -456,6 +520,7 @@ export const LAYOUT_SHOWCASE_DURATION = layoutScenes.length * SCENE_DURATION;
 export const DEMO_SHOWCASE_DURATION = demoScenes.length * SCENE_DURATION;
 export const LIST_SHOWCASE_DURATION = listScenes.length * SCENE_DURATION;
 export const THEME_SHOWCASE_DURATION = themeScenes.length * SCENE_DURATION;
+export const ROLLER_SHOWCASE_DURATION = rollerScenes.length * SCENE_DURATION;
 export const PRO_SHOWCASE_DURATION = allScenes.length * SCENE_DURATION;
 
 // ===================
@@ -495,6 +560,7 @@ export const LayoutShowcase = createShowcase(layoutScenes);
 export const DemoShowcase = createShowcase(demoScenes);
 export const ListShowcase = createShowcase(listScenes);
 export const ThemeShowcase = createShowcase(themeScenes);
+export const RollerShowcase = createShowcase(rollerScenes);
 
 // ===================
 // 全シーンショーケース
@@ -671,4 +737,33 @@ export {
   Theme_Monochrome,
   Theme_Neumorphism,
   Theme_Boho,
+  Theme_3DGlass,
+  Theme_Vaporwave,
+  Theme_ArtDeco,
+  Theme_Memphis,
+  Theme_Swiss,
+  Theme_Neon,
+  Theme_Holographic,
+  Theme_PaperCut,
+  Theme_Cosmic,
+  Theme_Industrial,
+  Theme_Watercolor,
+  Theme_Duotone,
+  Theme_Bauhaus,
+  Theme_Organic,
+  Theme_BrutalistWeb,
+  Theme_GeometricAbstract,
+  // テキストローラー
+  Roller_SlotMachine,
+  Roller_Flip,
+  Roller_FadeSlide,
+  Roller_Blur,
+  Roller_ScaleBounce,
+  Roller_Glitch,
+  Roller_Wave,
+  Roller_Typewriter,
+  Roller_Liquid,
+  Roller_VerticalList,
+  Roller_Drum,
+  Roller_MaskSlide,
 };
