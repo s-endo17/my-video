@@ -156,7 +156,7 @@ export const ProblemScene: React.FC = () => {
             <div
               key={`code-${i}`}
               style={{
-                color: line.includes('"name"') ? C.error : 
+                color: line.includes('"name"') ? C.error :
                        line.includes('"description"') ? C.gray[500] :
                        line.includes('"type"') ? C.accent :
                        line.includes('...') ? C.gray[600] :
@@ -169,37 +169,41 @@ export const ProblemScene: React.FC = () => {
         </div>
       </div>
 
-      {/* 巨大な100 */}
+      {/* 巨大な100 + メッセージ */}
       <div
         style={{
           position: "absolute",
-          right: 40,
+          right: 100,
           top: "50%",
           transform: "translateY(-50%)",
-          fontFamily: FONTS.poppins,
-          fontSize: 350,
-          fontWeight: 900,
-          color: C.error,
-          opacity: numberOpacity,
-          lineHeight: 0.8,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
         }}
       >
-        100
-      </div>
-
-      {/* 下部メッセージ */}
-      <div
-        style={{
-          position: "absolute",
-          left: 80,
-          bottom: 50,
-          fontFamily: FONTS.mono,
-          fontSize: 16,
-          color: C.error,
-          opacity: msgOpacity,
-        }}
-      >
-        → context window exhaustion
+        <div
+          style={{
+            fontFamily: FONTS.poppins,
+            fontSize: 350,
+            fontWeight: 900,
+            color: C.error,
+            opacity: numberOpacity,
+            lineHeight: 0.8,
+          }}
+        >
+          100
+        </div>
+        <div
+          style={{
+            fontFamily: FONTS.mono,
+            fontSize: 16,
+            color: C.error,
+            opacity: msgOpacity,
+            marginTop: 20,
+          }}
+        >
+          → context window exhaustion
+        </div>
       </div>
     </AbsoluteFill>
   );

@@ -77,7 +77,7 @@ export const FeaturesScene: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          right: 100,
+          right: 150,
           top: "50%",
           transform: "translateY(-50%)",
           opacity: lerp(frame, [60, 80], [0, 0.15]),
@@ -92,7 +92,7 @@ export const FeaturesScene: React.FC = () => {
             lineHeight: 0.85,
           }}
         >
-          CLI
+          ACLI
         </div>
       </div>
     </AbsoluteFill>

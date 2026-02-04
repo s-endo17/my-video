@@ -235,7 +235,7 @@ import {
   Theme_GeometricAbstract,
 } from "./themeAnimations";
 
-// テキストローラーアニメーション (12)
+// テキストローラーアニメーション (22)
 import {
   Roller_SlotMachine,
   Roller_Flip,
@@ -253,12 +253,19 @@ import {
   Roller_DramaticStop,
   Roller_MultiSlot,
   Roller_Countdown,
+  Roller_OutlineHighlight,
+  Roller_PerspectiveStripes,
+  Roller_Shuffle,
+  Roller_3DCarousel,
+  Roller_SplitFlap,
+  Roller_GradientWave,
 } from "./textRollerAnimations";
 
 // ===================
 // 定数
 // ===================
 const SCENE_DURATION = 90; // 各シーン3秒
+const ROLLER_SCENE_DURATION = 120; // ローラーシーンは4秒（時間がかかる演出向け）
 
 // ===================
 // テーマ別シーン配列
@@ -490,6 +497,12 @@ const rollerScenes = [
   { id: "roller-dramaticstop", Component: Roller_DramaticStop },
   { id: "roller-multislot", Component: Roller_MultiSlot },
   { id: "roller-countdown", Component: Roller_Countdown },
+  { id: "roller-outlinehighlight", Component: Roller_OutlineHighlight },
+  { id: "roller-perspectivestripes", Component: Roller_PerspectiveStripes },
+  { id: "roller-shuffle", Component: Roller_Shuffle },
+  { id: "roller-3dcarousel", Component: Roller_3DCarousel },
+  { id: "roller-splitflap", Component: Roller_SplitFlap },
+  { id: "roller-gradientwave", Component: Roller_GradientWave },
 ];
 
 // 全シーン
@@ -528,20 +541,23 @@ export const LAYOUT_SHOWCASE_DURATION = layoutScenes.length * SCENE_DURATION;
 export const DEMO_SHOWCASE_DURATION = demoScenes.length * SCENE_DURATION;
 export const LIST_SHOWCASE_DURATION = listScenes.length * SCENE_DURATION;
 export const THEME_SHOWCASE_DURATION = themeScenes.length * SCENE_DURATION;
-export const ROLLER_SHOWCASE_DURATION = rollerScenes.length * SCENE_DURATION;
+export const ROLLER_SHOWCASE_DURATION = rollerScenes.length * ROLLER_SCENE_DURATION;
 export const PRO_SHOWCASE_DURATION = allScenes.length * SCENE_DURATION;
 
 // ===================
 // ショーケースファクトリー
 // ===================
-const createShowcase = (scenes: Array<{ id: string; Component: React.FC<{ startDelay?: number }> }>) => {
+const createShowcase = (
+  scenes: Array<{ id: string; Component: React.FC<{ startDelay?: number }> }>,
+  duration: number = SCENE_DURATION
+) => {
   const Showcase: React.FC = () => (
     <AbsoluteFill style={{ background: "#0a0a0a" }}>
       {scenes.map((scene, index) => (
         <Sequence
           key={scene.id}
-          from={index * SCENE_DURATION}
-          durationInFrames={SCENE_DURATION}
+          from={index * duration}
+          durationInFrames={duration}
         >
           <scene.Component />
         </Sequence>
@@ -568,7 +584,7 @@ export const LayoutShowcase = createShowcase(layoutScenes);
 export const DemoShowcase = createShowcase(demoScenes);
 export const ListShowcase = createShowcase(listScenes);
 export const ThemeShowcase = createShowcase(themeScenes);
-export const RollerShowcase = createShowcase(rollerScenes);
+export const RollerShowcase = createShowcase(rollerScenes, ROLLER_SCENE_DURATION);
 
 // ===================
 // 全シーンショーケース
@@ -778,4 +794,10 @@ export {
   Roller_DramaticStop,
   Roller_MultiSlot,
   Roller_Countdown,
+  Roller_OutlineHighlight,
+  Roller_PerspectiveStripes,
+  Roller_Shuffle,
+  Roller_3DCarousel,
+  Roller_SplitFlap,
+  Roller_GradientWave,
 };

@@ -114,9 +114,21 @@ export const AcliPromoNew: React.FC = () => {
 
 // ナレーション付き版
 export const AcliPromoNarrated: React.FC = () => {
+  const frame = useCurrentFrame();
+  const silenceEnd = 15; // 最後0.5秒は無音
+  const fadeOutStart = TOTAL_DURATION - 60 - silenceEnd;
+  const fadeOutEnd = TOTAL_DURATION - silenceEnd;
+  const bgmVolume = interpolate(
+    frame,
+    [fadeOutStart, fadeOutEnd],
+    [0.3, 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+  );
+
   return (
     <AbsoluteFill style={{ background: C.black }}>
       <Audio src={staticFile("narration.mp3")} />
+      <Audio src={staticFile("bgm.mp3")} volume={bgmVolume} />
       <VideoContent />
     </AbsoluteFill>
   );

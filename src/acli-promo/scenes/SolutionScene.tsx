@@ -177,21 +177,6 @@ export const SolutionScene: React.FC = () => {
           </div>
         </div>
       )}
-
-      {/* 下部メッセージ */}
-      <div
-        style={{
-          position: "absolute",
-          left: 80,
-          bottom: 50,
-          fontFamily: FONTS.inter,
-          fontSize: 16,
-          color: C.gray[600],
-          opacity: line4Opacity,
-        }}
-      >
-        Dynamic discovery. No schema bloat.
-      </div>
     </AbsoluteFill>
   );
 };
