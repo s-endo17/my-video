@@ -29,6 +29,8 @@ import {
   DEMO_SHOWCASE_DURATION,
   ListShowcase,
   LIST_SHOWCASE_DURATION,
+  ThemeShowcase,
+  THEME_SHOWCASE_DURATION,
   // 全シーン
   ProShowcaseAll,
   PRO_SHOWCASE_DURATION,
@@ -179,7 +181,17 @@ export const RemotionRoot: React.FC = () => {
         height={720}
       />
 
-      {/* 全136シーン */}
+      {/* デザインテーマ (16シーン) */}
+      <Composition
+        id="Pro-Theme"
+        component={ThemeShowcase}
+        durationInFrames={THEME_SHOWCASE_DURATION}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+
+      {/* 全152シーン */}
       <Composition
         id="Pro-All"
         component={ProShowcaseAll}

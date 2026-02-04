@@ -199,6 +199,26 @@ import {
   List_HeroWithList,
 } from "./listAnimations";
 
+// デザインテーマアニメーション (16)
+import {
+  Theme_Minimalist,
+  Theme_Neobrutalism,
+  Theme_Glassmorphism,
+  Theme_Cyberpunk,
+  Theme_Japanese,
+  Theme_Retro,
+  Theme_Luxury,
+  Theme_Pop,
+  Theme_DarkMode,
+  Theme_Gradient,
+  Theme_Tech,
+  Theme_Isometric,
+  Theme_Natural,
+  Theme_Monochrome,
+  Theme_Neumorphism,
+  Theme_Boho,
+} from "./themeAnimations";
+
 // ===================
 // 定数
 // ===================
@@ -382,6 +402,25 @@ const listScenes = [
   { id: "list-herowithlist", Component: List_HeroWithList },
 ];
 
+const themeScenes = [
+  { id: "theme-minimalist", Component: Theme_Minimalist },
+  { id: "theme-neobrutalism", Component: Theme_Neobrutalism },
+  { id: "theme-glassmorphism", Component: Theme_Glassmorphism },
+  { id: "theme-cyberpunk", Component: Theme_Cyberpunk },
+  { id: "theme-japanese", Component: Theme_Japanese },
+  { id: "theme-retro", Component: Theme_Retro },
+  { id: "theme-luxury", Component: Theme_Luxury },
+  { id: "theme-pop", Component: Theme_Pop },
+  { id: "theme-darkmode", Component: Theme_DarkMode },
+  { id: "theme-gradient", Component: Theme_Gradient },
+  { id: "theme-tech", Component: Theme_Tech },
+  { id: "theme-isometric", Component: Theme_Isometric },
+  { id: "theme-natural", Component: Theme_Natural },
+  { id: "theme-monochrome", Component: Theme_Monochrome },
+  { id: "theme-neumorphism", Component: Theme_Neumorphism },
+  { id: "theme-boho", Component: Theme_Boho },
+];
+
 // 全シーン
 const allScenes = [
   ...textScenes,
@@ -397,6 +436,7 @@ const allScenes = [
   ...layoutScenes,
   ...demoScenes,
   ...listScenes,
+  ...themeScenes,
 ];
 
 // ===================
@@ -415,6 +455,7 @@ export const CINEMATIC_SHOWCASE_DURATION = cinematicScenes.length * SCENE_DURATI
 export const LAYOUT_SHOWCASE_DURATION = layoutScenes.length * SCENE_DURATION;
 export const DEMO_SHOWCASE_DURATION = demoScenes.length * SCENE_DURATION;
 export const LIST_SHOWCASE_DURATION = listScenes.length * SCENE_DURATION;
+export const THEME_SHOWCASE_DURATION = themeScenes.length * SCENE_DURATION;
 export const PRO_SHOWCASE_DURATION = allScenes.length * SCENE_DURATION;
 
 // ===================
@@ -453,6 +494,7 @@ export const CinematicShowcase = createShowcase(cinematicScenes);
 export const LayoutShowcase = createShowcase(layoutScenes);
 export const DemoShowcase = createShowcase(demoScenes);
 export const ListShowcase = createShowcase(listScenes);
+export const ThemeShowcase = createShowcase(themeScenes);
 
 // ===================
 // 全シーンショーケース
@@ -612,4 +654,21 @@ export {
   List_SimpleText,
   List_HorizontalPeek,
   List_HeroWithList,
+  // テーマ
+  Theme_Minimalist,
+  Theme_Neobrutalism,
+  Theme_Glassmorphism,
+  Theme_Cyberpunk,
+  Theme_Japanese,
+  Theme_Retro,
+  Theme_Luxury,
+  Theme_Pop,
+  Theme_DarkMode,
+  Theme_Gradient,
+  Theme_Tech,
+  Theme_Isometric,
+  Theme_Natural,
+  Theme_Monochrome,
+  Theme_Neumorphism,
+  Theme_Boho,
 };

@@ -26,17 +26,18 @@ export const InstallScene: React.FC = () => {
     config: { damping: 15, stiffness: 100 },
   });
 
-  // タイピングアニメーション
+  // タイピングアニメーション - より自然な速度変化
   const command = "npm install @lifeprompt/acli zod";
+  const typingDuration = command.length * 2.5; // 少しゆっくりに
   const typedChars = Math.min(
     command.length,
-    Math.floor(lerp(frame, [30, 30 + command.length * 2], [0, command.length]))
+    Math.floor(lerp(frame, [30, 30 + typingDuration], [0, command.length]))
   );
   const displayCommand = command.slice(0, typedChars);
   const typingComplete = typedChars >= command.length;
 
-  // カーソル
-  const cursorVisible = !typingComplete && Math.floor(frame / 10) % 2 === 0;
+  // カーソル - より自然な点滅
+  const cursorVisible = !typingComplete && Math.floor(frame / 12) % 2 === 0;
 
   // 成功メッセージ
   const successOpacity = lerp(frame, [80, 95], [0, 1]);

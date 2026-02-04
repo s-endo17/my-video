@@ -38,7 +38,7 @@ export const ProblemScene: React.FC = () => {
     config: { damping: 15, stiffness: 150 },
   });
 
-  // コード行の表示
+  // コード行の表示 - より有機的なタイミング
   const visibleLines = Math.min(
     TOOL_LINES.length,
     Math.floor(lerp(frame, [20, 100], [0, TOOL_LINES.length]))
@@ -52,9 +52,9 @@ export const ProblemScene: React.FC = () => {
       ? C.warning 
       : C.error;
 
-  // グリッチ効果（ゲージが低くなると発生）
-  const shouldGlitch = contextRemaining < 30 && random(`glitch-${frame}`) < 0.15;
-  const glitchOffset = shouldGlitch ? (random(`gx-${frame}`) - 0.5) * 20 : 0;
+  // グリッチ効果 - 控えめに
+  const shouldGlitch = contextRemaining < 25 && random(`glitch-${frame}`) < 0.08;
+  const glitchOffset = shouldGlitch ? (random(`gx-${frame}`) - 0.5) * 15 : 0;
 
   // 警告メッセージ
   const warningOpacity = lerp(frame, [130, 150], [0, 1]);
@@ -67,19 +67,19 @@ export const ProblemScene: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: C.black }}>
-      {/* グリッチオーバーレイ */}
+      {/* グリッチオーバーレイ - 控えめ */}
       {shouldGlitch && (
         <>
           <AbsoluteFill
             style={{
-              background: "rgba(255, 0, 0, 0.1)",
+              background: "rgba(255, 0, 0, 0.15)",
               transform: `translateX(${glitchOffset}px)`,
               mixBlendMode: "screen",
             }}
           />
           <AbsoluteFill
             style={{
-              background: "rgba(0, 255, 255, 0.1)",
+              background: "rgba(0, 255, 255, 0.15)",
               transform: `translateX(${-glitchOffset}px)`,
               mixBlendMode: "screen",
             }}

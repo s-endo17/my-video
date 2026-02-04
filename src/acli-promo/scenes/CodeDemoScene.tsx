@@ -11,19 +11,19 @@ import {
 } from "remotion";
 import { C, FONTS, lerp, EASE } from "../constants";
 
-// コードブロック
+// コードブロック - より自然なタイミング（ランダム性追加）
 const CODE_LINES = [
-  { text: 'import { defineCommand, arg, registerAcli } from "@lifeprompt/acli"', delay: 0 },
-  { text: 'import { z } from "zod"', delay: 10 },
-  { text: '', delay: 18 },
-  { text: 'const add = defineCommand({', delay: 25 },
-  { text: '  description: "Add two numbers",', delay: 35 },
-  { text: '  args: {', delay: 45 },
-  { text: '    a: arg(z.coerce.number(), { positional: 0 }),', delay: 55 },
-  { text: '    b: arg(z.coerce.number(), { positional: 1 }),', delay: 70 },
-  { text: '  },', delay: 85 },
-  { text: '  handler: async ({ a, b }) => ({ result: a + b }),', delay: 95 },
-  { text: '})', delay: 115 },
+  { text: 'import { defineCommand, arg, registerAcli } from "@lifeprompt/acli"', delay: 0, typeDuration: 25 },
+  { text: 'import { z } from "zod"', delay: 28, typeDuration: 12 },
+  { text: '', delay: 42, typeDuration: 5 },
+  { text: 'const add = defineCommand({', delay: 48, typeDuration: 15 },
+  { text: '  description: "Add two numbers",', delay: 65, typeDuration: 18 },
+  { text: '  args: {', delay: 85, typeDuration: 8 },
+  { text: '    a: arg(z.coerce.number(), { positional: 0 }),', delay: 95, typeDuration: 22 },
+  { text: '    b: arg(z.coerce.number(), { positional: 1 }),', delay: 120, typeDuration: 22 },
+  { text: '  },', delay: 145, typeDuration: 5 },
+  { text: '  handler: async ({ a, b }) => ({ result: a + b }),', delay: 152, typeDuration: 25 },
+  { text: '})', delay: 180, typeDuration: 5 },
 ];
 
 // シンタックスハイライト
@@ -160,21 +160,32 @@ export const CodeDemoScene: React.FC = () => {
     config: { damping: 15, stiffness: 100 },
   });
 
-  // 右側: 実行結果
-  const resultOpacity = lerp(frame, [150, 170], [0, 1]);
+  // 右側: 実行結果 - 調整されたタイミング
+  const resultOpacity = lerp(frame, [185, 188], [0, 1]);
   const resultScale = spring({
-    frame: frame - 150,
+    frame: frame - 185,
     fps,
-    config: { damping: 15, stiffness: 120 },
+    config: { damping: 12, stiffness: 100 },
   });
 
-  // カーソル点滅
-  const cursorVisible = Math.floor(frame / 15) % 2 === 0;
+  // カーソル点滅 - より自然な速度
+  const cursorVisible = Math.floor(frame / 12) % 2 === 0;
   
-  // 最後に表示されたラインを追跡
-  const lastVisibleLine = CODE_LINES.reduce((max, line, i) => {
-    return frame > line.delay + 10 ? i : max;
+  // 現在タイピング中のラインを追跡
+  const currentLineIndex = CODE_LINES.findIndex(
+    (line) => frame >= line.delay && frame < line.delay + (line.typeDuration || 15)
+  );
+  const lastCompletedLine = CODE_LINES.reduce((max, line, i) => {
+    return frame >= line.delay + (line.typeDuration || 15) ? i : max;
   }, -1);
+  
+  // 各行の進捗を計算
+  const getLineProgress = (lineIndex: number) => {
+    const line = CODE_LINES[lineIndex];
+    if (!line) return 1;
+    const duration = line.typeDuration || 15;
+    return Math.min(1, Math.max(0, (frame - line.delay) / duration));
+  };
 
   return (
     <AbsoluteFill style={{ background: C.black }}>
@@ -238,30 +249,46 @@ export const CodeDemoScene: React.FC = () => {
             }}
           >
             {CODE_LINES.map((line, i) => {
-              const lineOpacity = lerp(frame, [line.delay, line.delay + 15], [0, 1]);
-              const isLastLine = i === lastVisibleLine;
+              const progress = getLineProgress(i);
+              const isTyping = i === currentLineIndex;
+              const isCompleted = i <= lastCompletedLine;
+              const shouldShow = frame >= line.delay - 5;
+              
+              // 文字単位でのタイピング効果
+              const visibleChars = isCompleted 
+                ? line.text.length 
+                : Math.floor(progress * line.text.length);
+
+              if (!shouldShow) return null;
 
               return (
                 <div
                   key={`code-${i}`}
                   style={{
-                    opacity: lineOpacity,
+                    opacity: isCompleted ? 1 : progress > 0 ? 1 : 0,
                     minHeight: 25,
                     display: "flex",
                     alignItems: "center",
                   }}
                 >
-                  {highlightCode(line.text)}
-                  {/* カーソル */}
-                  {isLastLine && lineOpacity > 0 && lineOpacity < 1 && (
+                  {/* 完了した行は通常表示、タイピング中は部分表示 */}
+                  {isCompleted ? (
+                    highlightCode(line.text)
+                  ) : (
+                    <span style={{ color: C.gray[400] }}>
+                      {line.text.slice(0, visibleChars)}
+                    </span>
+                  )}
+                  {/* カーソル - タイピング中のみ表示 */}
+                  {isTyping && (
                     <span
                       style={{
                         display: "inline-block",
-                        width: 10,
-                        height: 20,
+                        width: 2,
+                        height: 18,
                         background: C.primary,
-                        marginLeft: 2,
-                        opacity: cursorVisible ? 1 : 0,
+                        marginLeft: 1,
+                        opacity: cursorVisible ? 1 : 0.3,
                       }}
                     />
                   )}
