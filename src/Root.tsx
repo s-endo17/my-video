@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { TOTAL_DURATION as ACLI_DURATION, AcliPromoNarrated } from "./acli-promo";
+import { HighlightShowcase, HIGHLIGHT_SHOWCASE_DURATION } from "./showcase/HighlightShowcase";
 import "./index.css";
 import {
   BACKGROUND_SHOWCASE_DURATION,
@@ -223,6 +224,16 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1280}
         height={720}
+      />
+
+      {/* ハイライト（ベスト7シーン） */}
+      <Composition
+        id="HighlightShowcase"
+        component={HighlightShowcase}
+        durationInFrames={HIGHLIGHT_SHOWCASE_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
       />
     </>
   );
